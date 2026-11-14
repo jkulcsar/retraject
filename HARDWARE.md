@@ -135,15 +135,18 @@ actually played, compared with the counts the host planned.
    switch is the hard stop.
 
 Pin map. All step and direction pins are GPIOs that default to pull-down
-at power-on, so they sit low while the Pi boots:
+at power-on, so they sit low while the Pi boots. The enable pin defaults
+to pull-up, towards "drivers off". The last column is the label on the
+CNC shield's header (§8.1):
 
-| Signal | BCM GPIO | Header pin |
-|---|---|---|
-| Axis 1 STEP / DIR | 17 / 27 | 11 / 13 |
-| Axis 2 STEP / DIR | 22 / 23 | 15 / 16 |
-| Axis 3 STEP / DIR | 24 / 25 | 18 / 22 |
-| Driver logic supply | 3V3 | 1 (or 17) |
-| Ground | GND | 6 (or 9, 14, 20, 25) |
+| Signal | BCM GPIO | Pi header pin | Shield header |
+|---|---|---|---|
+| Axis 1 STEP / DIR | 17 / 27 | 11 / 13 | X.STEP/DIR |
+| Axis 2 STEP / DIR | 22 / 23 | 15 / 16 | Y.STEP/DIR |
+| Axis 3 STEP / DIR | 24 / 25 | 18 / 22 | Z.STEP/DIR |
+| Driver enable, shared, active low | 5 | 29 | EN |
+| Driver logic supply | 3V3 | 1 (or 17) | 5V |
+| Ground | GND | 6 (or 9, 14, 20, 25) | GND |
 
 The bridge is a small Python service. No kinematics on the Pi, ever —
 the host owns all math, the executor owns only time. That boundary is
@@ -232,45 +235,84 @@ of a WebSocket; the protocol is unchanged.
 
 With the fallback Pico instead of the Pi, add about $5.
 
-### 8.1 A sourced kit (October 2026, revised November 2026)
+### 8.1 A sourced kit (October 2026, ordered November 2026)
 
-The table above is the generic shape. This is the same bench priced at
-one shop that stocks every part (bastelgarage.ch; CHF incl. VAT, read
-from the product pages on 2026-10-25), adjusted for a builder with no
-soldering iron and no bench supply. Revised 2026-11-08, with prices and
-stock re-checked that day:
+The table above is the generic shape. This is the same bench bought at
+one shop (bastelgarage.ch; CHF incl. VAT), adjusted for a builder with no
+soldering iron and no bench supply. It was first priced on 2026-10-25,
+revised on 2026-11-08 and ordered on 2026-11-14. What the revisions
+changed:
 - the owned Pi replaces the Pico 2H (CHF 9.90) and its USB cable
   (CHF 10.90);
 - an owned multimeter and an owned 12 V / 1.5 A supply replace the XL830L
   and the 12 V / 4 A supply (CHF 18.90 each);
-- the full-size breadboard is sold out, and a half-size one is enough
-  here.
+- one CNC shield replaces the three single-driver carrier boards
+  (CHF 4.90 each), which had sold out by the order date, and the motor
+  cables changed to the Dupont-ended version that fits it;
+- the white breadboards had sold out too, so the breadboard is the
+  transparent half-size one.
 
-**Phase 1, one axis: CHF 46.30**
+**The three-axis bench: CHF 103.70**
 
-| Item | Product | CHF |
-|---|---|---|
-| Executor | Raspberry Pi 1 Model B+ with 64 GB card, USB charger, micro-USB cable, Ethernet cable | owned |
-| Driver | DRV8825 module, stick-on heatsink included | 7.90 |
-| Driver carrier | single-driver carrier for DRV8825/A4988: 12–24 V motor supply, 3–5.5 V logic; screw terminal, 100 µF capacitor, microstepping DIP switches and 4-pin XH motor socket as described in October (the current page text lists only the two voltages) | 4.90 |
-| Motor | NEMA17 17HS4401: 1.8°, 1.7 A/phase, 0.45 Nm | 14.90 |
-| Motor cable | 6-pin PH2.0 → 4-pin XH2.54, 1 m | 2.90 |
-| Power | 12 V / 1.5 A DC plug-in supply | owned |
-| Jack adapter | 5.5/2.1 mm DC socket with screw terminals (match the supply's plug) | 1.90 |
-| Multimeter | any digital multimeter with a 2 V (or auto) DC range and a 200 Ω range | owned |
-| Breadboard | half size, 400 points: only shares 3V3 and GND between the carriers | 4.90 |
-| Jumper wires | Dupont set, 20 cm, 20 each of M/M, M/F and F/F (F/F joins the Pi's header to the carrier) | 8.90 |
+| Item | Product (bastelgarage article no.) | Qty | CHF |
+|---|---|---|---|
+| Executor | Raspberry Pi 1 Model B+ with 64 GB card, USB charger, micro-USB cable, Ethernet cable | 1 | owned |
+| Drivers | DRV8825 module, header pins soldered, stick-on heatsink included (420396) | 3 | 23.70 |
+| Driver board | CNC Shield V3.00, made for an Arduino Uno and used here without one: four driver sockets (X, Y, Z, A) listed for A4988 and DRV8825, a screw terminal for a 12–36 V motor supply, a labelled header for enable and for each axis's step and direction, a 4-pin motor header per socket (420294) | 1 | 8.90 |
+| Motors | NEMA17 17HS4401: 1.8°, 1.7 A/phase, 0.45 Nm (421386) | 3 | 44.70 |
+| Motor cables | 6-pin PH2.0 → 4-pin Dupont 2.54, 1 m (421228) | 3 | 8.70 |
+| Power | 12 V / 1.5 A DC plug-in supply | 1 | owned |
+| Jack adapter | 5.5/2.1 mm DC socket with screw terminals; match the supply's plug (420128) | 1 | 1.90 |
+| Multimeter | any digital multimeter with a 2 V (or auto) DC range and a 200 Ω range | 1 | owned |
+| Breadboard | half size, 400 points, transparent ZY-60 (420467). The bench does not need it; later it shares 3V3 and GND among the plotter's sensors (`LIVING_PICTURE.md` §6) | 1 | 6.90 |
+| Jumper wires | Dupont set, 20 cm, 20 each of M/M, M/F and F/F (420025). F/F joins the Pi's header to the shield | 1 | 8.90 |
 
-**Phase 2, two more axes: CHF 61.20.** 2 × driver, 2 × carrier,
-2 × motor, 2 × cable. The owned 12 V / 1.5 A supply covers all three
-motors at bench loads. A chopper driver draws roughly the power the motor
-uses, not its coil current: about 0.3–0.4 A per motor at 1.0–1.2 A coil
-current, so around 1 A for three. If a loaded mechanism later runs fast,
-watch for the supply cutting out.
+The order of 2026-11-14 came to CHF 106.50: this list plus two 13 mm
+stick-on heatsinks for the Pis (CHF 1.40 each, 422701). That clears the
+CHF 80 free-shipping threshold. Below it, shipping costs CHF 6.90
+(Economy) or CHF 8.90 (Priority).
 
-**Both phases in one order: CHF 107.50**, which clears the CHF 80
-free-shipping threshold. Below it, shipping costs CHF 6.90 (Economy) or
-CHF 8.90 (Priority).
+Phase 1 (§7) uses one driver, one motor and one cable of this kit;
+Phase 2 adds the other two. The owned 12 V / 1.5 A supply covers all
+three motors at bench loads. A chopper driver draws roughly the power the
+motor uses, not its coil current: about 0.3–0.4 A per motor at 1.0–1.2 A
+coil current, so around 1 A for three. If a loaded mechanism later runs
+fast, watch for the supply cutting out.
+
+**Wiring the shield.** No Arduino is involved. The shield has pins
+underneath, so stand it on something that does not conduct.
+
+- **Pi → shield:** nine F/F jumper wires from the Pi's header to the
+  shield's labelled header, as in the pin map in §4.1: enable, three
+  times step and direction, 3V3 and ground. Each label names a pair of
+  pins. If the print does not make clear which pin is which, a
+  continuity test does: every GND pin connects to the screw terminal's
+  minus pole, and the socket positions, counted from the corner marked
+  EN, are EN, M0, M1, M2, RST, SLP, STEP, DIR.
+- **12 V:** jack adapter → the shield's screw terminal, plus to plus.
+  Use two M/M jumper wires side by side for each pole: the wires are
+  thin, and all three motors draw through them.
+- **Motors:** each cable's 4-pin plug goes on the motor header beside
+  its driver socket.
+- **Microstepping:** each socket has three jumper positions, M0 to M2.
+  The shield comes without jumper caps, and the shop's had sold out.
+  Nothing bridged means full steps; an F/F jumper wire across a position
+  does the job of a cap. For the DRV8825: M0 alone gives 1/2 steps, M1
+  alone 1/4, M0 and M1 1/8, M2 alone 1/16, M0 and M2 1/32.
+- **The fourth socket (A)** stays empty on the bench. It can copy another
+  axis or run from its own step and direction pins.
+
+**Checks when the shield arrives,** with the power off and no drivers
+fitted. The product page does not answer these:
+
+1. In each socket, the RST and SLP positions are connected to each other
+   (rule 5 in §8.2).
+2. The resistance between EN and the 5V pin. About 10 kΩ means the
+   shield pulls enable up by itself. An open circuit means the frame
+   still needs the 10 kΩ resistor of `LIVING_PICTURE.md` §6; the bench
+   does without, because its 12 V comes on only after the Pi has booted.
+3. The capacitor beside each socket: read its value and voltage off the
+   can. The driver needs at least 47 µF, rated above the supply voltage.
 
 What changed against the generic table, and why:
 
@@ -280,9 +322,12 @@ What changed against the generic table, and why:
   carries ~1.5 A per phase without a fan (A4988: ~1 A). Run the 1.7 A
   motor at 1.0–1.2 A: Vref 0.50–0.60 V with the usual R100 sense
   resistors (I = 2 × Vref).
-- **Carrier boards instead of bare breakouts.** The motor supply never
-  touches the breadboard, and the ≥ 47 µF bulk capacitor the driver
-  needs is already on the board.
+- **A CNC shield instead of bare breakouts.** One board holds all the
+  drivers. The motor supply goes to its screw terminal and never touches
+  the breadboard, each socket has its own capacitor, and the labelled
+  header takes the Pi's wires directly. It has one enable line for all
+  drivers, which is what the bridge drives anyway; switching the drivers
+  off one by one is not possible.
 - **A closed plug-in supply** instead of an open-frame PSU: no mains
   wiring anywhere. It must be DC (`12V ⎓` on the label); an old AC
   adapter would destroy the driver.
@@ -302,23 +347,29 @@ What changed against the generic table, and why:
 2. Set Vref with no motor connected; then power off, connect the motor,
    power on.
 3. Keep 12 V off the breadboard and away from the Pi: jack adapter →
-   carrier screw terminal, nothing else. Before the first connection,
-   measure the jack adapter's terminals: +12 V must be on the + terminal.
-   The carriers have no reverse-polarity protection.
-4. Feed the carrier's logic pin from the Pi's 3V3 (header pin 1 or 17),
-   never 5 V, and tie the Pi's GND (pin 6) to the carrier's GND.
-5. Before the first power-up, check with the multimeter: RST and SLP
-   must be bridged on the carrier (otherwise the driver never steps),
-   and each motor coil pair reads ~1–2 Ω with the cross pairs open.
-6. Fit the stick-on heatsink so that it bridges no pins.
-7. Switch the 12 V supply on only after the Pi has booted and the bridge
+   the shield's screw terminal, nothing else. Before the first
+   connection, measure the jack adapter's terminals: +12 V must be on the
+   + terminal. Assume the shield has no reverse-polarity protection.
+4. Feed the shield's logic pin (labelled 5V) from the Pi's 3V3 (header
+   pin 1 or 17), never 5 V, and tie the Pi's GND (pin 6) to the shield's
+   GND.
+5. Before the first power-up, check with the multimeter: in each socket
+   the RST and SLP positions must be connected (otherwise the driver
+   never steps), and each motor coil pair reads ~1–2 Ω with the cross
+   pairs open. At the cable's 4-pin plug, each coil must sit on two
+   neighbouring pins (1–2 and 3–4).
+6. Plug each driver in with its EN pin at the socket corner marked EN. A
+   driver fitted the wrong way round can be destroyed when 12 V comes on.
+7. Fit the stick-on heatsink so that it bridges no pins.
+8. Switch the 12 V supply on only after the Pi has booted and the bridge
    is running, and off before the Pi shuts down or reboots. While the Pi
    boots (about a minute on a Pi 1), nothing drives its pins.
-8. Shut the Pi down (`sudo shutdown -h now`) before pulling its power,
+9. Shut the Pi down (`sudo shutdown -h now`) before pulling its power,
    to protect the SD card.
 
 Sources: Pololu product pages for the DRV8825 (#2133) and the A4988
-(#1182); the TI DRV8825 datasheet (STEP timing); the pigpio C interface
+(#1182); the TI DRV8825 datasheet (STEP timing, microstep table); the
+shop's product page and photos for the CNC shield; the pigpio C interface
 and download pages (waves, padded waves, self-tests); the BCM2835 ARM
 Peripherals datasheet (power-on pull states, table 6-31); Raspberry Pi's
 Pico-series documentation and its RP2350 A4 stepping note.

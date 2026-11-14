@@ -27,7 +27,7 @@ built around them.
 | Mechanism | CoreXY on V-slot extrusion, after [PlotteRXY](https://github.com/jamescarruthers/PlotteRXY) |
 | Picture | v1: about 35 × 33 cm; v2: 46 × 33 cm landscape. Both drawn on a 42 cm paper roll |
 | Box | v1: IKEA BESTÅ shelf with GLASSVIK door, 60 × 64 × 22 cm, about 16 kg with the mechanism. v2: own frame, about 76 × 57 × 11 cm, 8–9 kg |
-| Drive | the bench Pi (§2 of `HARDWARE.md`), pigpio waveforms, 3 stepper drivers |
+| Drive | the bench Pi (§2 of `HARDWARE.md`), pigpio waveforms, 3 stepper drivers on one CNC shield |
 | Motors | M1, M2: CoreXY. M3: paper take-up. Pen lift: a servo |
 | Colours | one pen first, a capped pen rack with 4–6 colours later |
 | Operation | schedules stored on the Pi and played on a timer; no cloud, no browser at run time |
@@ -47,7 +47,8 @@ behind the mat border; the Pi and drivers sit behind the backing board.
 | Servo pen lift on a spring-loaded holder | Keeps the carriage light and frees M3 for the paper; the spring sets pen pressure in any orientation |
 | Paper: catch-free spring supply roll, worm-geared take-up | The spring keeps tension and rewinds; the worm gear holds when unpowered, because a plain NEMA17 is back-driven by the spring |
 | Replay found by margin marks | Step counts alone drift (slip, humidity, a changing roll diameter); a pigment bar read by a TCRT5000 sensor gives a fixed reference |
-| TMC2209 drivers in the frame | Every quiet build in the research uses Trinamic drivers; they fit the same carrier boards in step/dir mode |
+| One CNC shield carries all the drivers | It has four sockets (three used, one spare), one screw terminal for the motor supply and one shared enable line, which is what the GPIO plan uses (§6). The single-driver carrier boards first planned had sold out when the bench kit was ordered. The price: the drivers cannot be switched off one by one |
+| TMC2209 drivers in the frame | Every quiet build in the research uses Trinamic drivers; they plug into the same sockets on the shield in step/dir mode |
 | Schedules stored on the Pi | Two commercial wall robots (Scribit, iBoardbot) stopped working when their makers' servers went down |
 | Pen rack that caps the pens | Pens dry out between drawings; HP's 1979 pen changer (US 4,135,245) both swapped and capped pens |
 | v2: box built on the plotter's aluminium frame, thin panels | The extrusion ring is already a stiff frame of the right size; panels screw into its slots, saving a separate box and about 2 kg |
@@ -83,8 +84,9 @@ Weekend counts are rough; nothing here is on a clock.
 `HARDWARE.md` phases 1 and 2. This is the software foundation everything
 else stands on.
 
-1. Order the kit (`HARDWARE.md` §8.1). Set Vref on one driver with no
-   motor connected, then wire one axis on the breadboard.
+1. **Ordered 2026-11-14:** the kit (`HARDWARE.md` §8.1). When it
+   arrives, run the shield checks listed there, set Vref on one driver
+   with no motor connected, then wire one axis on the shield.
 2. Make pigpio's daemon a system service on the Pi that starts at boot
    (the bridge's `install.sh` does this).
 3. **Done:** Claude wrote the bridge, [`pi/bridge/`](pi/bridge/): a
@@ -140,8 +142,11 @@ cycles; the paper lies flat on the board with no curl lifting it.
 
 **1C, noise baseline:**
 1. Buy two TMC2209 SilentStepSticks (about CHF 14 each at DigiKey).
-2. Fit one to a carrier: DIP switch 3 off, logic at 3.3 V, Vref about
-   1.1 V for 0.8 A.
+2. Fit one to a socket on the shield: logic at 3.3 V, Vref about
+   1.1 V for 0.8 A, and nothing bridged on the third microstep position.
+   On the TMC2209 that pin picks the chopper mode, and low is the quiet
+   one. The first two positions set the step size from the TMC2209's
+   own table: both bridged gives 1/16 steps.
 3. Measure one motor at 1 m with a phone sound meter, DRV8825 versus
    TMC2209, at several speeds.
 
@@ -230,8 +235,9 @@ box into a picture.
    12 → 5 V buck module for the Pi and servo. The bench supply's 1.5 A is
    too tight for motors, Pi and servo together. One cable leaves through
    a hole in the back.
-4. Mount the Pi and drivers on the back panel inside, with one connector
-   per motor and sensor.
+4. Mount the Pi and the shield on the back panel inside, with one
+   connector per motor and sensor. The shield has pins underneath: put
+   it on standoffs or a printed tray.
 5. Fit the TMC2209s in place of the DRV8825s.
 6. Hide everything:
    - only a flat three-wire ribbon moves, to the servo;
@@ -456,10 +462,10 @@ open decision (§9).
 
 | Function | BCM GPIO | Header pin |
 |---|---|---|
-| M1 STEP / DIR | 17 / 27 | 11 / 13 |
-| M2 STEP / DIR | 22 / 23 | 15 / 16 |
-| M3 STEP / DIR | 24 / 25 | 18 / 22 |
-| Driver enable, shared | 5 (pulled up at boot, plus 10 kΩ to 3V3) | 29 |
+| M1 STEP / DIR (shield socket X) | 17 / 27 | 11 / 13 |
+| M2 STEP / DIR (shield socket Y) | 22 / 23 | 15 / 16 |
+| M3 STEP / DIR (shield socket Z) | 24 / 25 | 18 / 22 |
+| Driver enable, shared (shield EN) | 5 (pulled up at boot, plus 10 kΩ to 3V3) | 29 |
 | Pen servo | 12 | 32 |
 | Home sensors X / Y (hall) | 6 / 16 | 31 / 36 |
 | Paper mark sensor (TCRT5000) | 20 | 38 |
@@ -468,7 +474,16 @@ open decision (§9).
 
 Power every sensor module (hall sensors, TCRT5000, ADXL345) from the Pi's
 3.3 V, never 5 V. A module fed 5 V drives 5 V into the Pi's pins, which
-are not 5 V tolerant.
+are not 5 V tolerant. The sensors and the servo wire to the Pi, not to
+the shield: its end-stop pins lead only to the Arduino header. The Pi has
+two 3V3 pins, so the breadboard from the bench kit shares 3V3 and GND
+among the shield and the sensors.
+
+The shield's logic pin (labelled 5V) is fed from the Pi's 3V3 as well
+(`HARDWARE.md` §8.2). Whether the shield has its own 10 kΩ pull-up on
+enable is one of the arrival checks in `HARDWARE.md` §8.1; if it has
+none, the resistor goes on the breadboard. All drivers switch on and off
+together, the paper motor included.
 
 The enable line sits on a GPIO that is pulled up while the Pi boots, so
 the drivers stay disabled until the bridge takes over. Step and direction
@@ -480,7 +495,7 @@ waves.
 
 | Phase | Item | Approx. |
 |---|---|---|
-| 0 | bench kit, both phases (`HARDWARE.md` §8.1) | CHF 107.50 |
+| 0 | bench kit for three axes (`HARDWARE.md` §8.1), ordered 2026-11-14 | CHF 103.70 |
 | 1A | 2–3 candidate fineliners, a Uni PowerTank pressurised ballpoint, silicone or foam for caps | CHF 25 |
 | 1B | catch-free spring roller (or a blind to strip) | CHF 30–40 |
 | 1B | 42 cm paper roll (e.g. HP Q1446A, 90 g, 45.7 m) | to price |
