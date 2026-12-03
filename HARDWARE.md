@@ -145,8 +145,8 @@ CNC shield's header (§8.1):
 | Axis 2 STEP / DIR | 22 / 23 | 15 / 16 | Y.STEP/DIR |
 | Axis 3 STEP / DIR | 24 / 25 | 18 / 22 | Z.STEP/DIR |
 | Driver enable, shared, active low | 5 | 29 | EN |
-| Driver logic supply | 3V3 | 1 (or 17) | 5V |
-| Ground | GND | 6 (or 9, 14, 20, 25) | GND |
+| Driver logic supply | 3V3 | 1 (or 17) | 5V (top-right block; not 3V3) |
+| Ground | GND | 6 (or 9, 14, 20, 25) | GND (top-right block, beside 5V) |
 
 The bridge is a small Python service. No kinematics on the Pi, ever —
 the host owns all math, the executor owns only time. That boundary is
@@ -289,6 +289,16 @@ underneath, so stand it on something that does not conduct.
   continuity test does: every GND pin connects to the screw terminal's
   minus pole, and the socket positions, counted from the corner marked
   EN, are EN, M0, M1, M2, RST, SLP, STEP, DIR.
+- **Finding the EN corner** (the shield bought on 2026-11-14 hardly
+  prints it): in each socket, the end hole that beeps to the screw
+  terminal's plus is VMOT, and EN is the hole directly across from it,
+  which also beeps to the header's EN pin. Mark the corner. Counted from
+  the wrong end, holes 5 and 6 are M2 and M1, which read open and look
+  like a missing RST–SLP link; that happened on 2026-11-30.
+- **RST and SLP** are linked by the shield, not by the drivers: these
+  DRV8825 modules leave them separate on their own board (checked on
+  2026-11-30). A driver fitted to a board without the link stays in
+  reset.
 - **12 V:** jack adapter → the shield's screw terminal, plus to plus.
   Use two M/M jumper wires side by side for each pole: the wires are
   thin, and all three motors draw through them.
@@ -299,6 +309,21 @@ underneath, so stand it on something that does not conduct.
   Nothing bridged means full steps; an F/F jumper wire across a position
   does the job of a cap. For the DRV8825: M0 alone gives 1/2 steps, M1
   alone 1/4, M0 and M1 1/8, M2 alone 1/16, M0 and M2 1/32.
+  On the bench shield the positions sit under the driver, where a jumper
+  wire's plug won't fit; caps turned up after all. Fit the cap before
+  seating the driver, and unplug the motor (12 V off) to lift a driver
+  out.
+- **Use 1/16, not full steps** (bench, 2026-12-03). An unloaded 17HS4401
+  at 1.16 A and 12 V on full steps kept its position up to 188 steps/s
+  but lost steps on a ramp to 375: it stalled just before top speed and
+  clicked just before stopping. That is resonance, not too steep a ramp:
+  the peak acceleration was under 80 steps/s². The same move at 1/16
+  (6000 microsteps/s, 1.9 turns/s) ran smooth and came back exactly on
+  its mark.
+- **The Pi 1's ceiling at 1/16:** one motor at 6000 microsteps/s took 79
+  and 92 % of each wave's play time to build, so that is about the
+  limit. Drawing at 50 mm/s (4000 steps/s per motor) fits; faster travel
+  wants 1/8.
 - **The fourth socket (A)** stays empty on the bench. It can copy another
   axis or run from its own step and direction pins.
 
@@ -313,6 +338,15 @@ fitted. The product page does not answer these:
    does without, because its 12 V comes on only after the Pi has booted.
 3. The capacitor beside each socket: read its value and voltage off the
    can. The driver needs at least 47 µF, rated above the supply voltage.
+
+Answered on 2026-11-30 (the bench log's round 1): RST and SLP are linked
+in every socket; EN reads about 10 kΩ to 5V, so the shield pulls enable
+up itself and no extra resistor is needed; the capacitors are 100 µF,
+50 V. The drivers carry R100 sense resistors and a 10 kΩ resistor from
+FAULT to SLEEP. That resistor is how SLEEP goes high: the shield feeds the
+socket's VDD position, where the DRV8825 has FAULT, from its 5V pin. So a
+driver sleeps, and its potentiometer reads 0 V, until the shield's 5V pin
+has the Pi's 3.3 V. Vref is set with the Pi on.
 
 What changed against the generic table, and why:
 
@@ -344,15 +378,20 @@ What changed against the generic table, and why:
 
 1. Never connect or disconnect a motor while its driver is powered: it
    can destroy the driver.
-2. Set Vref with no motor connected; then power off, connect the motor,
-   power on.
+2. Set Vref with no motor connected, with the Pi on (its 3.3 V wakes the
+   driver, §8.1); then 12 V off, connect the motor, 12 V on.
 3. Keep 12 V off the breadboard and away from the Pi: jack adapter →
    the shield's screw terminal, nothing else. Before the first
    connection, measure the jack adapter's terminals: +12 V must be on the
    + terminal. Assume the shield has no reverse-polarity protection.
 4. Feed the shield's logic pin (labelled 5V) from the Pi's 3V3 (header
    pin 1 or 17), never 5 V, and tie the Pi's GND (pin 6) to the shield's
-   GND.
+   GND. On the shield bought on 2026-11-14 the clearly labelled 5V pin
+   is in the top-right block (RX, TX, 5V, 3V3 beside SCL, SDA, GND,
+   RST). Its 3V3 pin is a trap: it only passes an Arduino's own 3.3 V
+   through and does not reach the drivers, so feeding the Pi's 3.3 V
+   there leaves them asleep. The left header's bottom pair is printed
+   "SV/GND" and is not used.
 5. Before the first power-up, check with the multimeter: in each socket
    the RST and SLP positions must be connected (otherwise the driver
    never steps), and each motor coil pair reads ~1–2 Ω with the cross

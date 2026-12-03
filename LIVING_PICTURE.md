@@ -12,23 +12,25 @@ ends with a **gate**, a test that has to pass before the next phase
 starts, and the risky parts are tested on the bench before anything is
 built around them.
 
-**Two versions.**
-- **v1 (this plan)** lives in a bought box: an IKEA BESTÅ shelf with a
-  GLASSVIK glass door. It is the cheapest and quickest way to prove the
-  whole living cycle, with a picture of about 35 × 33 cm.
-- **v2** comes once v1 works: a frame of its own, built on the plotter's
-  aluminium frame, for a 46 × 33 cm landscape picture. Its design is
-  kept below, ready.
+**The plotter is bought.** Its mechanics are an LY Drawbot CoreXY A3L
+kit, ordered on 2026-11-23: an A3 pen plotter of aluminium profile with
+a servo pen lift. It replaces the self-built
+[PlotteRXY](https://github.com/jamescarruthers/PlotteRXY) first planned;
+that parts list stays in [`MECHANICS.md`](MECHANICS.md) as the fallback.
+The kit draws a 42 × 29.7 cm picture from the start. It no longer fits
+the IKEA BESTÅ box first chosen, so the box is open again (§9): a
+bought one, or a frame of its own built on the plotter's aluminium
+frame, whose design is kept in Phase 5.
 
 ## 1. What we are building
 
 | | |
 |---|---|
-| Mechanism | CoreXY on V-slot extrusion, after [PlotteRXY](https://github.com/jamescarruthers/PlotteRXY) |
-| Picture | v1: about 35 × 33 cm; v2: 46 × 33 cm landscape. Both drawn on a 42 cm paper roll |
-| Box | v1: IKEA BESTÅ shelf with GLASSVIK door, 60 × 64 × 22 cm, about 16 kg with the mechanism. v2: own frame, about 76 × 57 × 11 cm, 8–9 kg |
+| Mechanism | LY Drawbot CoreXY "Normal Version A3L": a kit of 2020 aluminium profile with V-wheels, two fixed motors and a servo pen lift. Fallback: build [PlotteRXY](https://github.com/jamescarruthers/PlotteRXY) ([`MECHANICS.md`](MECHANICS.md)) |
+| Picture | up to 42 × 29.7 cm landscape, the kit's drawing area, on a 42 cm paper roll |
+| Box | open (§9): a bought box, or a frame of its own built on the plotter's aluminium frame, about 66 × 54 × 15 cm and 7–8 kg (estimates). The plotter alone is 63 × 51 × 12 cm |
 | Drive | the bench Pi (§2 of `HARDWARE.md`), pigpio waveforms, 3 stepper drivers on one CNC shield |
-| Motors | M1, M2: CoreXY. M3: paper take-up. Pen lift: a servo |
+| Motors | M1, M2: CoreXY, the kit's two steppers. M3: paper take-up. Pen lift: the kit's servo |
 | Colours | one pen first, a capped pen rack with 4–6 colours later |
 | Operation | schedules stored on the Pi and played on a timer; no cloud, no browser at run time |
 
@@ -40,29 +42,31 @@ behind the mat border; the Pi and drivers sit behind the backing board.
 
 | Decision | Why |
 |---|---|
-| CoreXY, after PlotteRXY | Rigid, both motors fixed; the only researched design with a priced BOM, a size formula and squaring and belt-tension steps |
-| Gantry beam vertical when hanging | The beam's weight rests on the bottom rail's wheels; the belts only hold the light pen carriage |
-| v1 box: IKEA BESTÅ shelf with GLASSVIK door | CHF 108 plus a CHF 10 wall rail. One door of clear safety glass in an aluminium frame, so no glass work; about 18 cm deep inside. The quickest way to prove the living cycle; its smaller picture is v2's job |
-| v1: plotter turned inside the box | Turning the plotter rather than the box gives about 35 × 33 cm instead of 30 × 40, and keeps the gantry beam vertical; the door stays hinged at the side |
-| Servo pen lift on a spring-loaded holder | Keeps the carriage light and frees M3 for the paper; the spring sets pen pressure in any orientation |
+| CoreXY | Rigid, both motors fixed, so only the light servo cable moves. PlotteRXY was chosen first as the only researched design with a priced parts list and a sizing rule |
+| Bought, not built: the LY Drawbot A3L kit (2026-11-23) | Building PlotteRXY from parts (rails cut to length, about 13 h of printing, dozens of small parts from several shops, a pen holder still to design) proved too much. The kit is the same principle with a manual and a pen lift, for EUR 198 against CHF 300–330 in parts. Its lighter 2020 frame is the price; the Phase 2 gate shows whether it matters |
+| The A3 size from the start | A 42 × 29.7 cm picture now, rather than a smaller one in the IKEA box first. The cost: the BESTÅ no longer fits, so the box is open again |
+| The kit's controller kept, but not used | Its GRBL firmware plans the motion itself; here the browser plans and the Pi only plays steps. Left intact, it draws a reference before the conversion and returns the machine to stock in minutes |
+| Gantry beam vertical when hanging, if the kit allows | The beam's weight rests on the bottom rail's wheels; the belts only hold the light pen carriage. Whether the kit hung landscape does this depends on which way its beam runs (§9) |
+| The kit's servo pen lift, with a spring if needed | Keeps the carriage light and frees M3 for the paper; a spring sets pen pressure in any orientation, while a pen pressed by its own weight only works flat |
 | Paper: catch-free spring supply roll, worm-geared take-up | The spring keeps tension and rewinds; the worm gear holds when unpowered, because a plain NEMA17 is back-driven by the spring |
 | Replay found by margin marks | Step counts alone drift (slip, humidity, a changing roll diameter); a pigment bar read by a TCRT5000 sensor gives a fixed reference |
 | One CNC shield carries all the drivers | It has four sockets (three used, one spare), one screw terminal for the motor supply and one shared enable line, which is what the GPIO plan uses (§6). The single-driver carrier boards first planned had sold out when the bench kit was ordered. The price: the drivers cannot be switched off one by one |
 | TMC2209 drivers in the frame | Every quiet build in the research uses Trinamic drivers; they plug into the same sockets on the shield in step/dir mode |
 | Schedules stored on the Pi | Two commercial wall robots (Scribit, iBoardbot) stopped working when their makers' servers went down |
 | Pen rack that caps the pens | Pens dry out between drawings; HP's 1979 pen changer (US 4,135,245) both swapped and capped pens |
-| v2: box built on the plotter's aluminium frame, thin panels | The extrusion ring is already a stiff frame of the right size; panels screw into its slots, saving a separate box and about 2 kg |
-| v2: acrylic only for the glazing | It is denser than plywood, so it saves nothing as panels; as glazing it saves about 1 kg over glass and cannot shatter |
+| Own frame: box built on the plotter's aluminium frame, thin panels | The extrusion ring is already a frame of the right size; panels screw into its slots, saving a separate box and 2–3 kg |
+| Own frame: acrylic only for the glazing | It is denser than plywood, so it saves nothing as panels; as glazing it saves about 1 kg over glass and cannot shatter |
 
 ### The motors question
 
-No different motors are needed for the CoreXY axes. Stepper noise comes
-mostly from the driver's current control, from speed, and from the
-frame's resonance, not from the motor itself. The plan for quiet is
-TMC2209 drivers in their quiet StealthChop mode, slow drawing speeds,
-moderate belt tension, and a damped box. The 17HS4401s on order stay.
-The exception is the paper take-up: its final motor is a NEMA17 with a
-worm gearbox (around 1:20–1:50), bought in Phase 1.
+No different motors are needed for the CoreXY axes: the kit's two
+steppers drive them, and the bench kit's three 17HS4401s stay on the
+bench and as spares. Stepper noise comes mostly from the driver's
+current control, from speed, and from the frame's resonance, not from
+the motor itself. The plan for quiet is TMC2209 drivers in their quiet
+StealthChop mode, slow drawing speeds, moderate belt tension, and a
+damped box. The exception is the paper take-up: its final motor is a
+NEMA17 with a worm gearbox (around 1:20–1:50), bought in Phase 1.
 
 ## 3. How we work
 
@@ -118,8 +122,10 @@ them.
    (Claude provides the OpenSCAD model).
 3. Cap the fineliners pointing sideways, as on the wall, for 72 hours;
    leave the ballpoint uncapped; then draw.
-4. Stack test, by hand with a ruler on the candidate paper: patches of
-   1, 2, 4, 8 and 16 coverings of parallel lines about 1 mm apart. Note
+4. Stack test on the candidate paper, drawn by the kit as delivered
+   (Phase 2, step 4), or by hand with a ruler if it hasn't arrived yet:
+   patches of 1, 2, 4, 8 and 16 coverings of parallel lines about 1 mm
+   apart. Note
    where each pen soaks, pills or tears the paper. This sets the ink cap
    per pen and paper, which decides how dark the sweeps (§5) may get.
 
@@ -153,29 +159,58 @@ cycles; the paper lies flat on the board with no curl lifting it.
 **Gate:** the TMC2209 is clearly quieter; we have numbers to compare the
 finished frame against.
 
-### Phase 2: the flat plotter (4–6 weekends)
+### Phase 2: the flat plotter, the LY Drawbot A3L (3–4 weekends)
 
-Build the CoreXY mechanics and draw on a desk first, where gravity still
-helps the pen.
+Assemble the kit, draw with it as delivered, then move its motors and
+servo over to the Pi. All of it on a desk first, where gravity still
+helps the pen. Drawing as delivered needs neither the Pi nor Phase 0, so
+it can start as soon as the parcel is collected.
 
-1. Buy the BESTÅ box first and measure its inside (about 56 cm wide and
-   60 cm high, empty, without the glass shelf). In v1 the box sets the
-   plotter's size:
-   - Apply PlotteRXY's rule (X rail = drawing length + 260 mm, Y rail =
-     drawing width + 200 mm) with the X axis vertical, so the gantry beam
-     hangs vertical.
-   - That gives a drawing area of about 35 × 33 cm, with a little
-     clearance to the box.
-2. Order the PlotteRXY parts: V-slot (not plain 2020) cut to length with
-   tapped ends, V-wheels with eccentric spacers (more than the BOM lists),
-   GT2 belt and pulleys, fasteners. Print its parts (about 13 h of PETG).
-3. Claude designs the pen holder this frame needs: a spring-loaded
-   slider for one fineliner, with the servo pulling it back (about
-   20–35 g of pen force).
-4. Assemble, square the frame with the eccentric nuts, tension the belts
-   moderately.
-5. Homing with hall sensors and magnets (silent, no clicking switches).
-6. Claude adds the plotter software:
+1. **Ordered 2026-11-23:** the LY Drawbot CoreXY "Normal Version A3L"
+   (AliExpress, article L10065), EUR 198 shipped free to a German
+   address. From the listing:
+   - frame 630 × 510 × 120 mm of 2020 aluminium profile, drawing area
+     420 × 297 mm;
+   - CoreXY with both motors fixed, two steppers, a 9 g servo lifting
+     the pen holder on a small linear guide;
+   - a GRBL controller that can also drive a laser, and a 12 V / 2 A
+     adapter;
+   - shipped disassembled, with a manual.
+
+   It is worth more than the CHF 150 a person may bring into
+   Switzerland free of VAT per day, so declare it when bringing it in
+   (the QuickZoll app, or at the border) and pay 8.1% VAT on the full
+   value.
+2. Have a base board cut at a DIY store: MDF or plywood, at least the
+   frame's 63 × 51 cm, 10–12 mm thick and flat. The frame stands on it
+   and the paper is taped to it; later it carries the paper rolls
+   (Phase 4).
+3. Assemble the kit by its manual: square the frame, tension the belts
+   moderately. Send photos of:
+   - the pen slide: whether a spring presses the pen down, or only its
+     own weight;
+   - which way the gantry beam runs, along the long side or across it;
+   - the motors' labels (model, rated current) and their connectors;
+   - limit switches, if the kit has any.
+4. **Draw as delivered**, with the kit's controller and adapter, from
+   Inkscape and UGS on the Mac (the Mac mini needs a USB-C cable or
+   adapter for the controller's port). Use sheets of about 42 × 32 cm cut
+   from the paper roll. Draw:
+   - the 1A stack test, now by machine;
+   - a reference square, ten times on top of itself, kept as the
+     baseline for the converted machine. If the converted machine draws
+     worse, the cause is the new drive, not the mechanics.
+5. **Convert**, leaving the kit's controller as it is:
+   - the two motors to the shield's X and Y sockets, after the checks of
+     `HARDWARE.md` §8.2: coil pairs measured, Vref set for the motors'
+     rated current with no motor connected;
+   - the servo's signal to GPIO 12, its 5 V from a 12 → 5 V buck module,
+     its ground tied to the Pi's;
+   - the kit's 12 V / 2 A adapter may replace the bench's 1.5 A supply
+     if its plug fits the jack adapter; measure its polarity first.
+6. Homing with hall sensors and magnets (silent, no clicking switches).
+   Claude designs small clips that hold them on the 2020 profile.
+7. Claude adds the plotter software:
    - the CoreXY mapping (`A = k·(x + y)`, `B = k·(x − y)`);
    - SVG import flattened to about 0.1 mm;
    - path ordering with reversal and joining (0.15–0.5 mm);
@@ -183,29 +218,40 @@ helps the pen.
      move;
    - starting speeds from saxi's defaults (pen down 50 mm/s at 200
      mm/s², pen up 200 mm/s at 400 mm/s²).
-7. Calibrate steps per mm and check squareness with a drawn test square.
+8. Calibrate steps per mm and check squareness with a drawn test square.
 
-**Gate:** a full-size drawing; a square drawn ten times on top of itself
-shows one line, under 0.3 mm spread.
+**Gate:** a full-size drawing driven from the Pi; a square drawn ten
+times on top of itself shows one line, under 0.3 mm spread. If the
+reference square from step 4 already misses that, the kit's frame is the
+limit, not the drive.
 
 ### Phase 3: upright (1–2 weekends)
 
-1. Mount the plotter in the BESTÅ box and stand it upright, gantry beam
-   vertical. Claude designs printed brackets that fix the rails to the
-   box's sides and back.
+1. Fix the frame's legs to the base board and hang the board on a wall,
+   landscape; two screws in wall plugs will do until the box comes in
+   Phase 5. If the legs have no screw holes, Claude designs printed
+   clamps. Hung landscape, the gantry beam runs vertical or horizontal,
+   depending on the kit (§9).
 2. Add the ADXL345 tilt sensor; the software picks the park border and
    the pen preload from gravity's direction.
 3. Test parking: drive to the padded stop at the bottom, switch the
    drivers off, and check that nothing moves.
-4. Tune the pen spring until upright drawings match the desk drawings.
+4. Pen pressure: a pen slide pressed down only by its own weight lifts
+   off the paper upright. If the kit's slide is like that, add a light
+   spring (a rubber band for the first test, then a small bolt-on
+   Claude designs), and tune it until upright drawings match the desk
+   drawings.
 
 **Gate:** the Phase 2 test drawing comes out the same upright as flat;
 the carriage stays parked with the drivers off.
 
 ### Phase 4: paper and the living cycle (3–4 weekends)
 
-1. Move the Phase 1B rig into the plotter: supply roll above, take-up
-   below, the backing board behind the drawing area.
+1. Move the Phase 1B rig onto the plotter's base board: supply roll
+   above the frame, take-up below, the paper running under the frame
+   across the drawing area, the base board as the backing board. Note
+   whether the rolls fit inside the frame's outline or sit outside it:
+   that sets the box's height (Phase 5).
 2. The plotter draws its own registration mark in the hidden margin
    after each picture.
 3. Claude writes the player on the Pi:
@@ -220,22 +266,31 @@ the carriage stays parked with the drivers off.
 each landing within 1 mm of where it was drawn, with a power cut in the
 middle.
 
-### Phase 5: the v1 enclosure, IKEA BESTÅ (1–2 weekends)
+### Phase 5: the enclosure (about 2 weekends for a bought box, 4–6 for the own frame)
 
-The plotter already sits in the box since Phase 3. This phase turns the
-box into a picture.
+The plotter has hung on its base board since Phase 3. This phase turns
+it into a picture. The IKEA BESTÅ box first chosen is too small for the
+kit (63 × 51 cm against about 56 × 60 cm inside), so which box replaces
+it is open (§9). Two routes:
+- **Route A, a bought box**, if one turns up with a glass door over the
+  whole front. Inside it needs the frame plus clearance, about
+  66 × 54 cm, more in height if the paper rolls sit outside the frame
+  (Phase 4 shows), and about 15 cm of depth.
+- **Route B, the own frame** (below): panels screwed to the plotter's
+  aluminium frame. Designed and ready.
 
-1. **Mat:** have a framer cut a mat to the GLASSVIK door's opening, with
-   a window of about 35 × 33 cm. Its borders (about 10–13 cm) cover
-   exactly the space the motors, the parked gantry and later the pen rack
-   need. A black mat matches the black door frame; white is the classic.
+Either way:
+1. **Mat:** have a framer cut a mat with a window of about 40 × 28 cm.
+   Its borders cover the motors, the parked gantry and later the pen
+   rack.
 2. Hold the mat behind the glass on magnets, so it lifts off when the
    door opens for pens and paper.
-3. **Power:** one 12 V supply of at least 3 A for everything, with a
-   12 → 5 V buck module for the Pi and servo. The bench supply's 1.5 A is
-   too tight for motors, Pi and servo together. One cable leaves through
-   a hole in the back.
-4. Mount the Pi and the shield on the back panel inside, with one
+3. **Power:** one 12 V supply of at least 3 A for everything; the
+   12 → 5 V buck module from Phase 2 now feeds the Pi as well as the
+   servo. The bench supply's 1.5 A is too tight for motors, Pi and servo
+   together, and the kit's 2 A adapter has little to spare. One cable
+   leaves through a hole in the back.
+4. Mount the Pi and the shield behind the backing board, with one
    connector per motor and sensor. The shield has pins underneath: put
    it on standoffs or a printed tray.
 5. Fit the TMC2209s in place of the DRV8825s.
@@ -243,9 +298,8 @@ box into a picture.
    - only a flat three-wire ribbon moves, to the servo;
    - light, if any, comes from the top and bottom edges only, so the
      gantry casts no shadow.
-7. Wall: the BESTÅ wall rail, screwed into proper wall plugs. With the
-   mechanism the box weighs about 16 kg (the empty shelf and door are
-   about 11 kg). Desk: lay it on its back on felt pads.
+7. Wall: into studs or proper wall plugs. Desk: lay it on its back on
+   felt pads or rubber feet.
 
 **Gate:**
 - At rest, nothing technical is visible from the front.
@@ -254,45 +308,23 @@ box into a picture.
 - Pens and a paper roll can be changed through the door in under five
   minutes.
 
-### Phase 6: colours (3–5 weekends)
+#### Route B: the own frame
 
-1. Claude designs the pen holders and rack: each pen permanently in its
-   own holder with a magnet face and a three-point seat; a rack along the
-   bottom border with forks, detent magnets, a silicone cap and a sensor
-   in every slot.
-2. Print, fit four holders, calibrate each pen's offset.
-3. Claude extends the player: one layer per stroke colour, a pick, verify,
-   draw, return sequence, light colours first.
-
-**Gate:** a four-colour drawing registers within 0.2 mm between colours;
-50 pick-and-park cycles each upright and flat with no miss.
-
-### Phase 7: living with it (ongoing)
-
-- Content: the generator engine (§5) grows new families. It is pure
-  software, so it can grow at any time, independently of the hardware
-  phases.
-- A playlist page in the browser.
-- Watching pens wear out, paper choices, seasonal humidity.
-
-### v2: the own frame (after v1 works, 4–6 weekends)
-
-Once the living cycle runs in v1, v2 gives the full 46 × 33 cm landscape
-picture. The plotter is rebuilt or extended to that size, and the box is
-built **on** its aluminium frame rather than around it. The CoreXY's 2040
-rectangle is already a stiff ring the size of the picture frame (about
-76 × 57 cm), so thin panels screw straight into its slots with M5 T-nuts.
-No separate box, no joinery, no glue, and about 2 kg lighter than a
-classic box.
+The box is built **on** the plotter's aluminium frame rather than around
+it. The kit's 2020 rectangle is already a ring the size of the picture
+frame (63 × 51 cm), so thin panels screw straight into its slots with
+T-nuts. No separate box, no joinery, no glue, and 2–3 kg lighter than a
+classic box. The numbers below are estimates until the kit is
+assembled.
 
 **Structure, front to back:**
 
 | Part | Material | Fixed to |
 |---|---|---|
 | Front door: bezel, glazing, mat | slim wood or aluminium moulding; 3 mm anti-reflective acrylic; mat board | hinges on the left, magnets on the right |
-| Side panels (4), about 110 mm deep | 4 mm poplar plywood, or 3 mm aluminium composite | the extrusion's outer slots at the front; printed corner brackets at the back |
-| Backing board | 5 mm aluminium composite or plywood, rounded top and bottom edges | standoffs from the extrusion, set to the pen's reach |
-| Paper rolls | supply above, take-up below the backing board | drop-in brackets on the side extrusions, reachable through the front door |
+| Side panels (4), about 140 mm deep (set from the assembled plotter) | 4 mm poplar plywood, or 3 mm aluminium composite | the extrusion's outer slots at the front; printed corner brackets at the back |
+| Backing board | the base board from Phase 2, or 5 mm aluminium composite or plywood, rounded top and bottom edges | the frame's legs, which set the pen's reach |
+| Paper rolls | supply above, take-up below the backing board | drop-in brackets on the side extrusions, reachable through the front door; outside the ring if they don't fit inside it (Phase 4) |
 | Electronics plate | 4 mm plywood | standoffs behind the backing board |
 | Back panel | 4 mm poplar plywood with ventilation slots and one cable exit | the corner brackets; removable with 8 screws |
 | French cleat | 18 mm hardwood batten cut at 45° | bolted through the back panel to the top extrusion, never to the plywood alone |
@@ -301,17 +333,17 @@ classic box.
 
 | Part | kg |
 |---|---|
-| Extrusion frame (about 2.5 m of 2040 plus the 2020 beam) | 2.3 |
-| Three motors | 0.85 |
-| Carriage, wheels, belts, printed parts | 0.6 |
+| The kit's aluminium frame (about 3 m of 2020) | 1.5 |
+| Motors: the kit's two steppers and the worm-geared take-up | 1.0 |
+| Carriage, wheels, belts, printed parts | 0.5 |
 | Paper rolls and spring roller | 0.6 |
-| Backing board | 0.3–1.0 |
+| Backing board | 0.3–0.8 |
 | Pi, drivers, wiring | 0.3 |
-| Panels and bezel | 1.2–1.8 |
-| Glazing: 3 mm acrylic (or 2.5 mm glass) | 1.5 (2.6) |
-| **Total** | **≈ 8–9 (9.5 with glass)** |
+| Panels and bezel | 1.0–1.5 |
+| Glazing: 3 mm acrylic (or 2.5 mm glass) | 1.3 (2.3) |
+| **Total** | **≈ 6.5–7.5 (7.5–8.5 with glass)** |
 
-A classic box of 12 mm solid wood would add about 2 kg. Acrylic panels
+A classic box of 12 mm solid wood would add 2–3 kg. Acrylic panels
 would not save weight either: acrylic is denser than plywood (3 mm
 acrylic ≈ 3.6 kg/m², 4 mm poplar plywood ≈ 1.8 kg/m²), bendier at the
 same thickness, cracks at screws, attracts dust, and clear sides would
@@ -335,8 +367,7 @@ about 1 kg over glass and cannot shatter.
    space the rolls and electronics need behind the backing board.
 2. Claude draws the enclosure:
    - panel outlines with every hole, as DXF files for laser cutting;
-   - the mat window, about 44 × 31 cm, which leaves 13–16 cm borders to
-     hide the parked parts;
+   - the mat window, about 40 × 28 cm;
    - standoff positions;
    - the printed parts: back corner brackets, roll brackets, hinge
      blocks, cable guides.
@@ -347,7 +378,7 @@ about 1 kg over glass and cannot shatter.
    - anti-reflective acrylic cut to size;
    - the bezel moulding, or have the framer build the door frame;
    - hinges, neodymium magnets, felt tape;
-   - M5 standoffs, T-nuts and screws;
+   - standoffs, T-nuts for the kit's profile, and screws;
    - the cleat batten.
 4. Move the electronics onto their plate behind the backing board, with
    one connector per motor and sensor, so the back panel and the door
@@ -360,24 +391,30 @@ about 1 kg over glass and cannot shatter.
 7. Assemble the door: acrylic and mat in the bezel, a felt gasket at the
    back. Hang it on the left, add magnets on the right, and check the
    clearance to the parked gantry.
-8. Power: one 12 V supply of at least 3 A for everything, with a
-   12 → 5 V buck module for the Pi and servo. The bench supply's 1.5 A is
-   too tight for motors, Pi and servo together.
-9. Move the electronics and the TMC2209 drivers over from v1.
-10. Hide everything:
-    - only a flat three-wire ribbon moves, to the servo;
-    - light, if any, comes from the top and bottom edges only, so the
-      gantry casts no shadow.
-11. Wall: a matching cleat into studs or proper wall plugs, and a felt
-    spacer at the bottom. Desk: four rubber feet on the back panel, at
-    the standoff points.
+8. Wall: a matching cleat into studs or proper wall plugs, and a felt
+   spacer at the bottom. Desk: four rubber feet on the back panel, at
+   the standoff points.
 
-**Gate:**
-- At rest, nothing technical is visible from the front.
-- A full live cycle runs on the wall.
-- Noise at 1 m is at or below the Phase 1C TMC2209 baseline.
-- Pens and a paper roll can be changed through the door in under five
-  minutes.
+### Phase 6: colours (3–5 weekends)
+
+1. Claude designs the pen holders and rack: each pen permanently in its
+   own holder with a magnet face and a three-point seat; a rack along the
+   bottom border with forks, detent magnets, a silicone cap and a sensor
+   in every slot.
+2. Print, fit four holders, calibrate each pen's offset.
+3. Claude extends the player: one layer per stroke colour, a pick, verify,
+   draw, return sequence, light colours first.
+
+**Gate:** a four-colour drawing registers within 0.2 mm between colours;
+50 pick-and-park cycles each upright and flat with no miss.
+
+### Phase 7: living with it (ongoing)
+
+- Content: the generator engine (§5) grows new families. It is pure
+  software, so it can grow at any time, independently of the hardware
+  phases.
+- A playlist page in the browser.
+- Watching pens wear out, paper choices, seasonal humidity.
 
 ## 5. The content engine
 
@@ -389,7 +426,7 @@ same steps.
 **Pipeline:** generator → composer → path order → budget check →
 planner → player.
 - **Generators** draw *for* the frame. They receive the drawing area
-  (about 35 × 33 cm in v1, 46 × 33 cm in v2) and its margins, and return polylines in millimetres.
+  (42 × 29.7 cm) and its margins, and return polylines in millimetres.
   Each is a pure function of its parameters and a seed, so every picture
   can be reproduced, and each is logged.
 - **The composer** clips to the drawing area and simplifies lines (about
@@ -465,7 +502,7 @@ open decision (§9).
 | M1 STEP / DIR (shield socket X) | 17 / 27 | 11 / 13 |
 | M2 STEP / DIR (shield socket Y) | 22 / 23 | 15 / 16 |
 | M3 STEP / DIR (shield socket Z) | 24 / 25 | 18 / 22 |
-| Driver enable, shared (shield EN) | 5 (pulled up at boot, plus 10 kΩ to 3V3) | 29 |
+| Driver enable, shared (shield EN) | 5 (pulled up at boot, plus the shield's 10 kΩ) | 29 |
 | Pen servo | 12 | 32 |
 | Home sensors X / Y (hall) | 6 / 16 | 31 / 36 |
 | Paper mark sensor (TCRT5000) | 20 | 38 |
@@ -480,9 +517,9 @@ two 3V3 pins, so the breadboard from the bench kit shares 3V3 and GND
 among the shield and the sensors.
 
 The shield's logic pin (labelled 5V) is fed from the Pi's 3V3 as well
-(`HARDWARE.md` §8.2). Whether the shield has its own 10 kΩ pull-up on
-enable is one of the arrival checks in `HARDWARE.md` §8.1; if it has
-none, the resistor goes on the breadboard. All drivers switch on and off
+(`HARDWARE.md` §8.2). The shield has its own 10 kΩ pull-up on enable
+(measured on 2026-11-30, `HARDWARE.md` §8.1), so no extra resistor is
+needed. All drivers switch on and off
 together, the paper motor included.
 
 The enable line sits on a GPIO that is pulled up while the Pi boots, so
@@ -491,6 +528,12 @@ pins are on GPIOs that are pulled down at boot. The servo uses pigpio's
 `gpioServo`, never hardware PWM, which would cancel the running step
 waves.
 
+The kit's two motors plug into sockets X and Y, and its servo's signal
+into GPIO 12. The servo takes its 5 V from the 12 → 5 V buck module, its
+ground tied to the Pi's. The buck module's 12 V input comes from the
+jack adapter's terminals, next to the shield's, never through the
+breadboard (`HARDWARE.md` §8.2, rule 3).
+
 ## 7. Shopping by phase
 
 | Phase | Item | Approx. |
@@ -498,18 +541,20 @@ waves.
 | 0 | bench kit for three axes (`HARDWARE.md` §8.1), ordered 2026-11-14 | CHF 103.70 |
 | 1A | 2–3 candidate fineliners, a Uni PowerTank pressurised ballpoint, silicone or foam for caps | CHF 25 |
 | 1B | catch-free spring roller (or a blind to strip) | CHF 30–40 |
-| 1B | 42 cm paper roll (e.g. HP Q1446A, 90 g, 45.7 m) | to price |
+| 1B | 42 cm paper roll (e.g. HP Q1446A, 90 g, 45.7 m); the first drawings use sheets cut from it | to price |
 | 1B | TCRT5000 module, NEMA17 worm-gear motor | to price |
 | 1C | 2 × TMC2209 SilentStepStick (DigiKey) | CHF 28 |
-| 2 | IKEA BESTÅ shelf with GLASSVIK door, plus wall rail, bought first: it sets the plotter's size | CHF 118 |
-| 2 | PlotteRXY mechanics (V-slot, wheels, belts, pulleys, fasteners, PETG), sized to the box | ≈ £100–125 |
-| 2 | hall sensors and magnets, SG90 or MG90S servo | CHF 15 |
+| 2 | LY Drawbot CoreXY A3L kit (AliExpress), shipped free to a German address, ordered 2026-11-23; plus 8.1% Swiss VAT when declared at the border | EUR 198 + about CHF 15–20 |
+| 2 | base board, MDF or plywood, about 63 × 51 cm or larger, 10–12 mm, cut at a DIY store | to price |
+| 2 | 12 → 5 V buck module rated for at least 2 A (the servo now, the Pi later) | to price |
+| 2 | USB-C cable or adapter for the kit's controller on the Mac mini | to price |
+| 2 | hall sensors and magnets (the servo comes with the kit) | CHF 10 |
 | 3 | ADXL345 module | to price |
+| 5 | a bought box, or the own frame's parts: laser-cut panels, AR acrylic, bezel moulding, hinges, magnets, standoffs and T-nuts, cleat batten | to price |
 | 5 | mat cut by a framer, magnets, felt pads | to price |
-| 5 | 12 V / 3 A supply, 12 → 5 V buck module, LED strip | to price |
+| 5 | 12 V / 3 A supply, LED strip | to price |
 | 5 | 1 more TMC2209 | CHF 14 |
 | 6 | magnets, steel balls, silicone caps, 4 slot sensors | CHF 20–40 |
-| v2 | laser-cut panels, mat board, AR acrylic, bezel moulding, hinges, magnets, M5 standoffs and T-nuts, cleat batten, longer extrusions | to price |
 
 "To price" items get priced when their phase starts; prices move.
 
@@ -521,21 +566,35 @@ waves.
 | Stacked lines soak or pill the paper | 1A stack test, which sets the ink cap |
 | Paper roll drifts or curls | 1B paper rig |
 | Too loud for a living room | 1C noise baseline, checked again at the Phase 5 gate |
+| The kit arrives incomplete or faulty | drawing as delivered (Phase 2, step 4), before anything is converted |
+| The kit's lighter 2020 frame is too flexible | the reference square (Phase 2, step 4) and the Phase 2 gate; the fallback is PlotteRXY (`MECHANICS.md`) |
 | Gravity: carriage creeps, pen pressure changes | Phase 3 gate |
 | Replay lands off target | Phase 4 gate |
 | Pen changer misses or drops pens | Phase 6 gate |
 
 ## 9. Open decisions
 
-- **Picture size.** v1 is set by the BESTÅ box: about 35 × 33 cm. v2:
-  46 × 33 cm by default; larger means a heavier, bigger frame.
-- **Mat colour (v1).** Black matches the GLASSVIK door frame; white is
-  the classic gallery look.
-- **Panels and finish (v2).** Poplar plywood (lightest, paintable or
-  veneered) or aluminium composite (a modern, flat look, cut by a sign
-  maker). The look is yours.
-- **Glazing (v2).** Anti-reflective acrylic is the default; glass looks a
-  little crisper but weighs about 1 kg more and can shatter.
+- **The box.** The IKEA BESTÅ is too small for the kit. A bought box
+  that fits (Phase 5 gives the inside it needs), or the own frame on
+  the plotter's aluminium frame (Phase 5, route B). Decide after
+  Phase 4, once the paper rolls' place is known.
+- **Which way the gantry beam runs.** The photos from Phase 2 show it.
+  If the beam runs across the long side, hanging the kit landscape
+  puts it vertical, as §2 prefers. If it runs along the long side, the
+  beam hangs on the belts while drawing: the motors hold it while
+  powered, and parking at the bottom stop holds it when they are off.
+  Hanging the kit portrait instead would turn the picture too, and the
+  paper would then run along the long side, on a 29.7 cm roll.
+- **Pen pressure upright.** The seller has not said whether a spring or
+  the slide's own weight presses the pen down; assembly shows it. If
+  weight, a light spring is added in Phase 3.
+- **Mat colour.** Black or white, the classic gallery look; it may
+  follow the box.
+- **Panels and finish (own frame).** Poplar plywood (lightest, paintable
+  or veneered) or aluminium composite (a modern, flat look, cut by a
+  sign maker). The look is yours.
+- **Glazing (own frame).** Anti-reflective acrylic is the default; glass
+  looks a little crisper but weighs about 1 kg more and can shatter.
 - **Lighting.** Edge LEDs make the drawing visible at night, but need
   hiding too.
 - **How the content engine runs on the Pi 1 without a browser (§5).**
