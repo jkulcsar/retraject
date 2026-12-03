@@ -111,9 +111,11 @@ class Executor:
         self.pi.wave_delete(wid)
 
     def halt(self) -> None:
-        """Stop at once: no wave, every step line low."""
+        """Stop at once: no wave, every step and direction line low. Each run's wave builder
+        starts from all direction lines low, so one left high would never be cleared and the
+        next run's first reverse steps would go forward."""
         self.pi.wave_tx_stop()
-        for g in self.pins.step:
+        for g in (*self.pins.step, *self.pins.dir):
             self.pi.write(g, 0)
         self.pi.wave_clear()
 

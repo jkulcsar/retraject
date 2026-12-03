@@ -43,7 +43,32 @@ class BridgeTests(unittest.IsolatedAsyncioTestCase):
     def assert_safe(self):
         for g in (17, 22, 24):
             self.assertEqual(self.pi.levels[g], 0, f"step pin {g} left high")
+        for g in (27, 23, 25):
+            self.assertEqual(self.pi.levels[g], 0, f"direction pin {g} left high")
         self.assertEqual(self.pi.levels[5], 1, "drivers left enabled")
+
+    def level_at(self, gpio: int, t_us: float) -> int:
+        level = 0
+        for at, lv in self.pi.edges[gpio]:
+            if at > t_us:
+                break
+            level = lv
+        return level
+
+    async def test_reverse_after_forward_run(self):
+        """A run that ends going forward leaves nothing behind: the next run, starting in
+        reverse, must drive the direction pin low before its first step."""
+        fwd = S.plan_moves([0], steps=100, seconds=0.2, back=False, pause=0, n_axes=3, min_dt_us=30)
+        self.assertEqual(await asyncio.wait_for(S.stream(self.uri, fwd), 30), 0)
+        first_run_edges = len(self.pi.rising_edges(17))
+        rev = S.Plan(records=[(2000, 1, 0)] * 100, pulses=[100, 0, 0], net=[-100, 0, 0],
+                     duration_us=200_000, shifted=0)
+        self.assertEqual(await asyncio.wait_for(S.stream(self.uri, rev), 30), 0)
+        steps = self.pi.rising_edges(17)[first_run_edges:]
+        self.assertEqual(len(steps), 100)
+        wrong = [t for t in steps if self.level_at(27, t) != 0]
+        self.assertEqual(wrong, [], f"{len(wrong)} reverse steps taken with the direction pin high")
+        self.assert_safe()
 
     async def test_full_move_matches_plan(self):
         plan = S.plan_moves([0, 2], steps=1200, seconds=1.0, back=True, pause=0.2, n_axes=3, min_dt_us=30)
