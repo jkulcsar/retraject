@@ -12,6 +12,9 @@ ends with a **gate**, a test that has to pass before the next phase
 starts, and the risky parts are tested on the bench before anything is
 built around them.
 
+The software has its own plan, with its own phases alongside these:
+[`LIVING_PICTURE_SOFTWARE.md`](LIVING_PICTURE_SOFTWARE.md).
+
 **The plotter is bought.** Its mechanics are an LY Drawbot CoreXY A3L
 kit, ordered on 2026-11-23: an A3 pen plotter of aluminium profile with
 a servo pen lift. It replaces the self-built

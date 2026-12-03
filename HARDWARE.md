@@ -168,8 +168,9 @@ of a WebSocket; the protocol is unchanged.
 
 ## 5. Browser-side changes (small)
 
-Built on 2026-12-03, as planned below, plus `src/hardware/protocol.ts`
-(the frames) and `panel.ts` (the robot page's "Bench" folder). Two
+Built on 2026-12-03. The list below describes what was built, and
+[`src/hardware/README.md`](src/hardware/README.md) walks through a run;
+`src/hardware/protocol.ts`, the frames, came on top of the plan. Two
 details settled in the building: positions run on an absolute step grid
 measured from the path's start, so a closed path brings every motor back
 to its exact step; and plans that are not segment-based (blended vias,
@@ -188,11 +189,18 @@ rate (about 5,000 records/s).
   `quantizeSegment(…, { timing: "per-step" })` → merge-sort into the
   record stream. Pure function, unit-testable against the existing TCA
   tests' invariants (total steps per axis conserved, monotone time).
-- Explorer UI: a "hardware" folder — connect (the Pi's address, e.g.
-  `<hostname>.local`), steps/rev + microstepping per axis, dry-run
-  (LEDs), run, e-stop. The 3D sim replays the same schedule
-  simultaneously: the screen robot and the bench motors moving in
-  lockstep is the money shot.
+- `src/hardware/panel.ts` — the robot page's **"4 · Bench — real
+  motors"** folder. Settings, kept per browser: the bridge address
+  (default `ws://192.168.10.106:8765`, the bench Pi), which joint drives
+  each motor (J1, J2, J3 → X, Y, Z by default), and microsteps and motor
+  turns per joint turn, shared by all three motors (1/16 and 1 on the
+  bench). Buttons: **connect**; **check plan**, which shows the records,
+  duration, peak record rate and each motor's steps without moving
+  anything, in place of the planned LED dry run; **run on the motors**,
+  which refuses plans too fast for the Pi 1 and ends with MATCH or
+  MISMATCH per motor from the Pi's DONE; and **e-stop**. The 3D robot
+  starts its replay the moment START goes out: the screen robot and the
+  bench motors moving in lockstep is the money shot.
 
 ## 6. Honest constraints
 
