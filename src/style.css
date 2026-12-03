@@ -187,7 +187,8 @@ main {
   display: block;
 }
 #tcp-readout,
-#path-status {
+#path-status,
+#bench-status {
   margin-top: 0.75rem;
   font-variant-numeric: tabular-nums;
   font-size: 0.85rem;

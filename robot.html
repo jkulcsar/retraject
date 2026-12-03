@@ -57,12 +57,20 @@
             <a href="./robot.html?demo=path">rest-to-rest path</a> ·
             <a href="./robot.html?demo=blend">blended vias</a>.
           </li>
+          <li>
+            <strong>Bench</strong> — with the explorer running locally
+            (<code>npm run dev</code>), connect to the Raspberry Pi bridge and
+            run the same plan on three real stepper motors: three joints drive
+            motors X, Y and Z, the robot on screen replays in lockstep, and the
+            Pi's step counts are checked against the plan.
+          </li>
         </ol>
       </header>
       <main>
         <div id="controls">
           <div id="tcp-readout" aria-live="polite"></div>
           <div id="path-status" aria-live="polite"></div>
+          <div id="bench-status" aria-live="polite" hidden></div>
         </div>
         <div id="viewport"></div>
       </main>

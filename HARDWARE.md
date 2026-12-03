@@ -168,6 +168,15 @@ of a WebSocket; the protocol is unchanged.
 
 ## 5. Browser-side changes (small)
 
+Built on 2026-12-03, as planned below, plus `src/hardware/protocol.ts`
+(the frames) and `panel.ts` (the robot page's "Bench" folder). Two
+details settled in the building: positions run on an absolute step grid
+measured from the path's start, so a closed path brings every motor back
+to its exact step; and plans that are not segment-based (blended vias,
+Cartesian line moves) are encoded by sampling instead of through the
+1997 quantizer. The panel refuses plans above the Pi 1's measured record
+rate (about 5,000 records/s).
+
 - `src/hardware/socket.ts` — connect/disconnect to the Pi's WebSocket,
   framing, the credit loop, progress events. WebSocket works in every
   browser, but **the page must not be the public HTTPS one**: an HTTPS

@@ -88,25 +88,33 @@ Weekend counts are rough; nothing here is on a clock.
 `HARDWARE.md` phases 1 and 2. This is the software foundation everything
 else stands on.
 
-1. **Ordered 2026-11-14:** the kit (`HARDWARE.md` §8.1). When it
-   arrives, run the shield checks listed there, set Vref on one driver
-   with no motor connected, then wire one axis on the shield.
-2. Make pigpio's daemon a system service on the Pi that starts at boot
-   (the bridge's `install.sh` does this).
+1. **Done 2026-11-30 to 12-03:** the kit (`HARDWARE.md` §8.1) arrived;
+   the shield checks passed, Vref is set on all three drivers, and all
+   three axes are wired. The bench log is the "Retraject Bench Log"
+   artifact; its findings are in `HARDWARE.md` §8.1.
+2. **Done:** pigpio's daemon is a system service on the Pi that starts at
+   boot (installed by the bridge's `install.sh`).
 3. **Done:** Claude wrote the bridge, [`pi/bridge/`](pi/bridge/): a
    Python service on the system Python (plus apt's `python3-websockets`),
    WebSocket in, padded pigpio waves out, with `ACK`, `ESTOP`, a
    stop-on-disconnect, and a `DONE` report that carries per-axis step
    counts. On the Pi: `sh install.sh`, then `bench_waves.py --pigpio`
    (can a Pi 1 build waves fast enough?) and `send_move.py`.
-4. Claude writes the browser side: `src/hardware/socket.ts` and
-   `encode.ts`, plus a hardware panel in the explorer.
-5. First move: one axis, one quintic profile, filmed in slow motion.
-6. Wire the second and third axes; run a taught path on all three.
+4. **Done 2026-12-03:** Claude wrote the browser side,
+   [`src/hardware/`](src/hardware/): `protocol.ts` (the frames, checked
+   byte for byte against `protocol.py`), `encode.ts` (a plan to the
+   record stream, rest-to-rest paths through the 1997 quantizer),
+   `socket.ts` (the credit loop, e-stop) and `panel.ts`, the robot page's
+   "Bench" folder. A live test drove the real Pi from Node: a taught
+   three-joint path, every step count matching.
+5. **Done 2026-12-03:** first move on one axis, `send_move.py`'s quintic
+   profile; smooth at 1/16 microsteps, back on its mark.
+6. **Wired:** the second and third axes. Left: run a taught path from the
+   robot page on all three motors with the 12 V in.
 
-**Gate:** the per-axis step counts reported by the Pi match the planned
-counts exactly, over ten runs; a there-and-back move returns each shaft
-to its paper pointer.
+**Gate, passed 2026-12-03:** ten runs on all three axes, every per-axis
+step count matching the plan, and every shaft back at its paper
+pointer.
 
 ### Phase 1: retire the big risks (2–3 weekends, partly in parallel)
 

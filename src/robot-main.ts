@@ -51,7 +51,8 @@ import {
   type LawId,
   type MotionState,
 } from "./trajectory";
-import { evaluatePath, planPath, samplePath } from "./planner/path";
+import { evaluatePath, planPath, samplePath, type PlannedPath } from "./planner/path";
+import { createBenchPanel } from "./hardware/panel";
 import { evaluateLineMove, planLineMove, sampleLineMove } from "./planner/cartesian";
 import { decodeSharedPath, encodeSharedPath } from "./planner/share";
 import { addTimeCursor, makeProfileChart, setChartPlayback } from "./charts";
@@ -299,6 +300,9 @@ targetFolder.addButton({ title: "move straight to target" }).on("click", () => {
 interface ActivePlan {
   duration: number;
   label: string;
+  /** Rest-to-rest paths keep their segments, so the bench can encode them
+   * through the 1997 quantizer rather than by sampling. */
+  path?: PlannedPath;
   stateAt(t: number): MotionState[];
   sample(n: number): {
     time: Float64Array;
@@ -404,6 +408,7 @@ function replanPath(): void {
       activePlan = {
         duration: p.duration,
         label: `${p.segments.length} rest-to-rest segments`,
+        path: p,
         stateAt: (t) => evaluatePath(p, t),
         sample: (n) => samplePath(p, n),
       };
@@ -455,6 +460,26 @@ pathFolder.addButton({ title: "copy share link" }).on("click", () => {
     () => updatePathStatus("share link copied — anyone opening it sees this motion"),
     () => updatePathStatus(url), // clipboard denied: show the link instead
   );
+});
+
+// ---- the bench: the same plan on real stepper motors via the Pi ----------
+// Three joints drive motors X, Y, Z through the Pi bridge (HARDWARE.md,
+// pi/bridge); the 3D robot replays in lockstep from the moment the motors
+// start, and the Pi's step counts are checked against the plan.
+createBenchPanel(pane.addFolder({ title: "4 · Bench — real motors", expanded: false }), {
+  getPlan: () =>
+    activePlan && {
+      duration: activePlan.duration,
+      label: activePlan.label,
+      jointCount: R6.joints.length,
+      path: activePlan.path,
+      stateAt: activePlan.stateAt,
+    },
+  play: () => {
+    if (activePlan) pathPlayback = { startMs: performance.now() };
+  },
+  status: document.querySelector<HTMLElement>("#bench-status")!,
+  jointLabels: R6.joints.map((_, i) => `J${i + 1}`),
 });
 
 /** A canned three-segment tour (also reachable via ?demo=path). */
