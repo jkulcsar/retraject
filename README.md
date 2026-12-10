@@ -96,8 +96,9 @@ per segment, **play path** — the robot replays the synchronized motion
 while a time cursor sweeps the six-joint profile charts below the scene
 (**sample path** or `/robot.html?demo=path` loads a canned three-segment
 tour whose middle segment is trapezoidal — you can see its velocity
-plateau between the quintic bells). This screen is the 1997 thesis,
-complete: pose → plan → profiles → motion.
+plateau between the quintic bells; **long run** or `?demo=long` loads
+fifteen moves, about 37 s, written for the motor bench). This screen is
+the 1997 thesis, complete: pose → plan → profiles → motion.
 
 Two extensions go beyond 1997: **blend vias** re-plans the taught path
 with parabolic blends (`?demo=blend`) — watch the velocity chart stop

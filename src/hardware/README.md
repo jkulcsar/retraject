@@ -65,7 +65,12 @@ the current plan into records (§4) and the panel shows their number, the
 duration, the peak record rate against the Pi 1's limit, and each motor's
 step count and net steps. For the sample path: 4,106 records, 6.66 s, a
 peak of 1,210 records/s; motors X, Y and Z take 1,956, 2,400 and 2,844
-steps, each ending where it started.
+steps, each ending where it started. The **long run** preset (fifteen
+moves, `?demo=long`, defined in
+[`src/planner/presets.ts`](../planner/presets.ts)) is the longer test:
+19,277 records in 19 chunks, 37.11 s, the same peak, and 12,176, 7,820 and
+9,688 steps. At 19 chunks it is the run that streams most of its records
+while the motors turn, under flow control.
 
 **run on the motors.** The panel refuses a plan that is too fast (§4), then
 `BridgeClient.run` holds this conversation with the bridge:

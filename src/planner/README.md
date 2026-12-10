@@ -94,3 +94,14 @@ and the virtual-stepper homage in
 [`../stepper/README.md`](../stepper/README.md) — the 1997 TCA pulse
 quantization, graphically rendered for the first time, DOS console
 included.
+
+## 7. Presets — `presets.ts`
+
+The robot page's canned programs, in degrees as a teach pendant would list
+them: the three-segment **sample path** (`?demo=path`, and `?demo=blend`
+for its blended version) and the fifteen-move **long run** (`?demo=long`)
+for the motor bench. Both start and end at the R6 home pose.
+`presets.test.ts` holds them to that, keeps every waypoint inside the
+joint limits, and encodes them as the bench would (1/16 microsteps,
+J1–J3 on X–Y–Z): every motor returns to its starting step, none
+saturates, and the peak stays within the Pi 1's record rate.

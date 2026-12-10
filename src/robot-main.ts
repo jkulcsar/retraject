@@ -35,7 +35,6 @@ import {
   closestSolution,
   dhEvaluator,
   geometricJacobian,
-  homePose,
   manipulability6,
   positionOf,
   solveSphericalWrist,
@@ -55,6 +54,7 @@ import { evaluatePath, planPath, samplePath, type PlannedPath } from "./planner/
 import { createBenchPanel } from "./hardware/panel";
 import { evaluateLineMove, planLineMove, sampleLineMove } from "./planner/cartesian";
 import { decodeSharedPath, encodeSharedPath } from "./planner/share";
+import { LONG_RUN, PRESETS, SAMPLE_PATH, presetPath, type Preset } from "./planner/presets";
 import { addTimeCursor, makeProfileChart, setChartPlayback } from "./charts";
 
 const RAD = Math.PI / 180;
@@ -444,7 +444,8 @@ pathFolder.addButton({ title: "clear path" }).on("click", () => {
 pathFolder.addButton({ title: "play path" }).on("click", () => {
   if (activePlan) pathPlayback = { startMs: performance.now() };
 });
-pathFolder.addButton({ title: "sample path" }).on("click", loadSamplePath);
+pathFolder.addButton({ title: "sample path" }).on("click", () => loadPreset(SAMPLE_PATH));
+pathFolder.addButton({ title: "long run (15 moves)" }).on("click", () => loadPreset(LONG_RUN));
 pathFolder.addButton({ title: "copy share link" }).on("click", () => {
   if (pathState.waypoints.length < 2) {
     updatePathStatus("nothing to share yet — add at least two waypoints");
@@ -482,15 +483,11 @@ createBenchPanel(pane.addFolder({ title: "4 · Bench — real motors", expanded:
   jointLabels: R6.joints.map((_, i) => `J${i + 1}`),
 });
 
-/** A canned three-segment tour (also reachable via ?demo=path). */
-function loadSamplePath(): void {
-  pathState.waypoints = [
-    homePose(R6),
-    [70, -85, 100, 45, -60, 90].map((d) => d * RAD),
-    [-40, 40, -55, -30, 60, -20].map((d) => d * RAD),
-    homePose(R6),
-  ];
-  pathState.laws = ["quintic", "trapezoidal", "quintic"];
+/** Load a canned program (src/planner/presets.ts; also ?demo=path, ?demo=long). */
+function loadPreset(preset: Preset): void {
+  const { waypoints, laws } = presetPath(preset);
+  pathState.waypoints = waypoints;
+  pathState.laws = laws;
   replanPath();
   pathPlayback = { startMs: performance.now() };
 }
@@ -532,9 +529,11 @@ if (shared) {
   pane.refresh();
   replanPath();
   if (activePlan) pathPlayback = { startMs: performance.now() };
-} else if (demo === "path" || demo === "blend") {
-  pathState.blend = demo === "blend";
-  loadSamplePath();
+} else if (demo === "blend") {
+  pathState.blend = true;
+  loadPreset(SAMPLE_PATH);
+} else if (demo && Object.hasOwn(PRESETS, demo)) {
+  loadPreset(PRESETS[demo as keyof typeof PRESETS]);
 }
 
 manipEllipsoid.visible = options.showManipulability;
