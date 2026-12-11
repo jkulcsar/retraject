@@ -9,5 +9,5 @@ The last version kept here is at commit `bf2ebfd`:
 [`LIVING_PICTURE.md` at bf2ebfd](https://github.com/jkulcsar/retraject/blob/bf2ebfd/LIVING_PICTURE.md).
 Its history up to the move stays in this repository's git log.
 
-Where `HARDWARE.md`, `MECHANICS.md`, `LIVING_PICTURE_SOFTWARE.md` and
-`prototypes/generators/` refer to `LIVING_PICTURE.md`, they mean that plan.
+Where `HARDWARE.md`, `MECHANICS.md` and `prototypes/generators/` refer to
+`LIVING_PICTURE.md`, they mean that plan.

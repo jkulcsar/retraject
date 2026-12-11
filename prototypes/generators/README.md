@@ -3,8 +3,9 @@
 The first prototype of the content engine described in
 [`LIVING_PICTURE.md`](../../LIVING_PICTURE.md) §5: six generator families
 that draw mathematics and physics for the frame's 46 × 33 cm drawing area.
-It is plain JavaScript with no dependencies, written to be moved into
-`src/generators/` as TypeScript, with tests, later.
+It is plain JavaScript with no dependencies. It was written to be moved
+into `src/generators/` as TypeScript; instead the Living Picture project
+ports it to Rust in its own repository.
 
 | File | What it does |
 |---|---|
