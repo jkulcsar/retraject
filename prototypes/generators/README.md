@@ -5,7 +5,7 @@ The first prototype of the content engine described in
 that draw mathematics and physics for the frame's 46 × 33 cm drawing area.
 It is plain JavaScript with no dependencies. It was written to be moved
 into `src/generators/` as TypeScript; instead the Living Picture project
-ports it to Rust in its own repository.
+ports it to Rust in its own repository, [living-picture](https://github.com/jkulcsar/living-picture).
 
 | File | What it does |
 |---|---|

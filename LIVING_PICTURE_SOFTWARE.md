@@ -2,8 +2,9 @@
 
 The software plan for the living picture, a pen plotter in a picture frame
 that draws a new picture every few hours, moved on 2026-12-04 to the Living
-Picture project's own repository, where it became that repository's
-founding plan, next to the build plan. That repository is not public yet.
+Picture project's own repository, [living-picture](https://github.com/jkulcsar/living-picture), where it
+became that repository's founding plan, [`PLAN.md`](https://github.com/jkulcsar/living-picture/blob/master/PLAN.md),
+next to the build plan.
 
 The draft kept here, written on 2026-12-03 and never changed since, is at
 commit `b1ed0bf`:
