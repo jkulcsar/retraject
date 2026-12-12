@@ -21,9 +21,43 @@ for the frames and `HARDWARE.md` §3–4 for the design.
 
 ## Install on a Pi
 
-Needs pigpio v79 built from source (done on both Pis by the machines
-repo's `baseline/setup-pi1-bench.sh`). Then, from a copy of this folder
-on the Pi:
+The bench Pi runs Raspberry Pi OS Lite 32-bit (Trixie). A Pi 1 needs a
+32-bit image: the 64-bit ones need ARMv8. The bridge needs pigpio, which
+is no longer in Trixie's archive, so it is built from source: v79, its
+last release.
+
+**1. pigpio, once per Pi.** On the Pi, in the home folder:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y build-essential python3-setuptools
+wget https://github.com/joan2937/pigpio/archive/refs/tags/v79.tar.gz
+tar xf v79.tar.gz
+cd pigpio-79
+make
+sudo make install
+sudo ldconfig
+```
+
+- `make install` puts pigpio's C library and the `pigpiod` daemon in
+  `/usr/local`, and its Python module, which the bridge imports, into the
+  system Python. The Python step needs `python3-setuptools`, and it
+  prints an `EasyInstallDeprecationWarning` from pigpio's old `setup.py`,
+  which is harmless. Check it with `python3 -c "import pigpio"`; if that
+  fails, install `python3-setuptools` and run `sudo make install` again.
+- The self-test, `sudo ./x_pigpio` in `pigpio-79`, drives GPIO 25
+  (header pin 22), which must be unconnected. On the bench that pin is
+  axis 3's DIR line (`HARDWARE.md` §4.1), so run it before the shield is
+  wired to the Pi. Run it before step 2 starts pigpiod, too: only one
+  program can use pigpio's library at a time. Every group should pass;
+  group 5 tests the waves the bridge uses.
+- Don't start `pigpiod` by hand. Step 2 runs it as a systemd service,
+  from this folder's `pigpiod.service`: `/usr/local/bin/pigpiod -l`,
+  listening on localhost only.
+- The bench Pis also have `lm-sensors` (the CPU temperature) and `iperf3`
+  (WiFi speed tests). The bridge needs neither.
+
+**2. The bridge.** From a copy of this folder on the Pi:
 
 ```sh
 sh install.sh

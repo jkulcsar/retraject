@@ -109,6 +109,8 @@ actually played, compared with the counts the host planned.
 
 1. **pigpiod**, set up once: build pigpio v79 from source (`make`,
    `sudo make install`, `sudo ldconfig`) and run it as a systemd service.
+   The full steps are in
+   [`pi/bridge/README.md`](pi/bridge/README.md#install-on-a-pi).
 2. **The bridge** ([`pi/bridge/`](pi/bridge/)), while a run plays:
    - Turn records into pulses: direction pins (only when one changes),
      then step pins high, then low. Waves are cut at record boundaries

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install the retraject bridge on a bench Pi. Run on the Pi, from this folder:
 #   sh install.sh
-# Needs pigpio built from source first (machines repo: baseline/setup-pi1-bench.sh).
+# Needs pigpio v79 built from source first: README.md, "Install on a Pi", step 1.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 USER_NAME=${SUDO_USER:-$(id -un)}
