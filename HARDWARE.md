@@ -293,7 +293,13 @@ CHF 80 free-shipping threshold. Below it, shipping costs CHF 6.90
 
 This shield and its three drivers are meant for the Living Picture's
 frame, so the bench gets a shield and three drivers of its own, on the
-second Pi 1; the three motors stay with the bench.
+second Pi 1; the three motors stay with the bench. Still to buy, at the
+prices of November 2026:
+
+| Item | Product (bastelgarage article no.) | Qty | CHF |
+|---|---|---|---|
+| Driver board | CNC Shield V3.00 (420294) | 1 | 8.90 |
+| Drivers | DRV8825 module, header pins soldered (420396) | 3 | 23.70 |
 
 Phase 1 (§7) uses one driver, one motor and one cable of this kit;
 Phase 2 adds the other two. The owned 12 V / 1.5 A supply covers all
