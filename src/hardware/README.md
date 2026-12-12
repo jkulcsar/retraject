@@ -94,10 +94,10 @@ CHUNK 0 … CHUNK w-1 → START → (ACK → CHUNK)* → STOP → DONE
 
 **DONE.** When the last wave has played, the Pi reports the steps each
 motor actually took and its net steps, then switches the drivers off. The
-panel compares them with the plan and shows MATCH or MISMATCH per motor;
-this is the Phase 0 gate's check, run on every run. If the run did not
-finish (an e-stop or a fault mid-run), DONE says the position is not
-exact, and the panel says to re-home.
+panel compares them with the plan and shows MATCH or MISMATCH per motor,
+after every run. If the run did not finish (an e-stop or a fault
+mid-run), DONE says the position is not exact, and the panel says to
+re-home.
 
 ## 4. From joint angles to records
 
@@ -201,4 +201,5 @@ reach devices on the local network.
 
   With the 12 V unplugged nothing moves, but the Pi still plays and counts
   every step. On 2026-12-03 it played 2,295 records in 5.15 s, every
-  motor's count exactly as planned.
+  motor's count exactly as planned. The robot page has since driven the
+  three motors with the 12 V in, several times by 2026-12-12.

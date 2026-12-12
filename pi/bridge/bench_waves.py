@@ -4,6 +4,7 @@
 The bridge must build each wave faster than the previous one plays. This
 streams a demanding CoreXY-like load (both motors stepping on every record,
 direction flips every few mm) and reports build time as a share of play time.
+That is a CoreXY pen plotter's load, so speeds are in mm/s at 80 steps/mm.
 
     python3 bench_waves.py                  # builder only, no pigpio needed
     python3 bench_waves.py --pigpio         # also upload to pigpiod (no output: waves are never sent)

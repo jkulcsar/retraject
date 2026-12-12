@@ -100,7 +100,7 @@ buffer of six 1,024-record chunks. `Δt` as uint16 µs caps one record at
 65 ms; longer gaps emit zero-mask keepalive records (exactly the NQPD+1
 "no pulse" trick, reborn).
 
-`DONE` is what the Phase 0 gate checks: the per-axis step counts the Pi
+`DONE` is how the host checks every run: the per-axis step counts the Pi
 actually played, compared with the counts the host planned.
 
 ## 4. Executor sketch
@@ -289,6 +289,10 @@ stick-on heatsinks for the Pis (CHF 1.40 each, 422701). That clears the
 CHF 80 free-shipping threshold. Below it, shipping costs CHF 6.90
 (Economy) or CHF 8.90 (Priority).
 
+This shield and its three drivers are meant for the Living Picture's
+frame, so the bench gets a shield and three drivers of its own, on the
+second Pi 1; the three motors stay with the bench.
+
 Phase 1 (§7) uses one driver, one motor and one cable of this kit;
 Phase 2 adds the other two. The owned 12 V / 1.5 A supply covers all
 three motors at bench loads. A chopper driver draws roughly the power the
@@ -339,7 +343,7 @@ underneath, so stand it on something that does not conduct.
   its mark.
 - **The Pi 1's ceiling at 1/16:** one motor at 6000 microsteps/s took 79
   and 92 % of each wave's play time to build, so that is about the
-  limit. Drawing at 50 mm/s (4000 steps/s per motor) fits; faster travel
+  limit. 4000 steps/s per motor (1.25 turns/s) fits; faster motion
   wants 1/8.
 - **The fourth socket (A)** stays empty on the bench. It can copy another
   axis or run from its own step and direction pins.

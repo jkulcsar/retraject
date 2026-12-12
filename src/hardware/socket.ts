@@ -263,7 +263,7 @@ export class BridgeClient {
   }
 }
 
-/** Compare a DONE with the plan: the Phase 0 gate, per axis. */
+/** Compare a DONE with the plan, per axis: the check after every run. */
 export function compareDone(
   done: Done,
   planned: { pulses: readonly number[]; net: readonly number[] },

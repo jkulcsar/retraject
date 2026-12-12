@@ -53,8 +53,8 @@ two services: `pigpiod` (listening on localhost only) and
 ## Safety behaviour
 
 - **Driver enable** (GPIO 5, active low) is off at start, on at `START`,
-  off after every run unless `disable_when_idle = false`. On a vertical
-  frame, park the gantry before the drivers let go.
+  off after every run unless `disable_when_idle = false`. A load that
+  gravity can move must be parked or held before the drivers let go.
 - **`ESTOP` or a dropped connection:** the wave stops at once, the step
   lines go low, the drivers are disabled.
 - **The bridge dies:** at most the two queued waves play out; each is

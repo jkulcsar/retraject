@@ -8,6 +8,13 @@ and decoder.
 The host computes the time of every step. The bridge only replays them
 with pigpio's DMA timing. It never sees millimetres, speeds or kinematics.
 
+Version 1 is frozen here: this folder and `src/hardware/` are its
+reference. The bridge of the
+[Living Picture](https://github.com/jkulcsar/living-picture) started as a
+copy of this one and is to grow a version 2. It is designed to keep
+serving version 1 to a host that never sends version 2's frame, such as
+this repository's robot page.
+
 ## Frames
 
 | Type | Name | Direction | Layout after the type byte |

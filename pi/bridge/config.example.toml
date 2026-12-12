@@ -29,6 +29,6 @@ max_wave_ms = 500             # time per wave: if the bridge dies, motion stops 
 wave_slot_percent = 50        # each wave gets half of pigpio's wave resources
 
 [behaviour]
-disable_when_idle = true      # drivers off after each run (quiet, cool; on a
-                              # vertical frame the gantry must be parked first)
+disable_when_idle = true      # drivers off after each run (quiet, cool; a load
+                              # that gravity can move must be parked or held first)
 poll_ms = 10                  # how often the player checks pigpio
