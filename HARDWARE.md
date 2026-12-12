@@ -457,9 +457,10 @@ arm32v6-01, after step 6 below.
 
 1. [ ] **Order** the shield and the drivers (§8.1), and caps for the
    microstep positions, as the shield comes without them: 1/16 takes one
-   cap per driver. First settle who keeps what exists only once: the
-   12 V / 1.5 A supply, the jack adapter and the jumper wires. Proposed:
-   the supply and its adapter stay with the bench.
+   cap per driver. Nothing else is needed: the 12 V / 1.5 A supply and
+   its jack adapter stay with the bench (decided 2026-12-12), and the set
+   of jumper wires is enough for both shields, as each takes nine F/F
+   wires and the set has twenty.
 2. [ ] **The Pi.** Switch on arm32v6-02 and give it a fixed address on
    the network. pigpio v79 is already built there, and its self-test
    passed (2026-11-08), so go on with step 2 of
