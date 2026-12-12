@@ -1,6 +1,6 @@
 # Traject Revival — Feasibility Study and Modernization Plan
 
-*Written August 2026, based on a full read of the archived sources (~6,000 lines). Those sources live unmodified in [`legacy/`](legacy/); all file names below refer to that folder.*
+*Written August 2026, based on a full read of the archived sources (~6,000 lines). Those sources live unmodified in [`legacy/`](legacy/), copied from the [UPT coursework archive](https://github.com/jkulcsar/UPT) at commit `f505a41`; all file names below refer to that folder.*
 
 **Goal:** resurrect the 1997 bachelor-thesis trajectory planner with modern technology — algorithms in TypeScript, and a three.js UI showing a six-jointed robot animated in sync with the computed axis motions. The value is educational and serves as an inverse-kinematics refresher with potential application in current work.
 

@@ -61,7 +61,7 @@ extensions beyond the original roadmap: trajectory laws, via-point
 blending, forward and inverse kinematics (analytic + numeric over a
 generic FKEvaluator), multi-segment / Cartesian-line playback, the
 virtual stepper, manipulability analysis, shareable path links, and URDF
-import (132 tests), all live across five explorer pages. The math modules
+import (166 tests), all live across five explorer pages. The math modules
 (`src/trajectory`, `src/kinematics/jacobian.ts`, `src/planner/share.ts`)
 are deliberately dependency-light plain-array code, designed for
 lift-and-port to other languages. The hardware chapter is built too: the
