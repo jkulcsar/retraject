@@ -28,12 +28,6 @@ __pycache__/
 *.pyc
 .venv/
 
-# Every folder under pi/wifi/ is taken for a stress3.py run folder
-# (stress3/, or the outdir it is given): the runs name machines, addresses
-# and adapters. Keep sources out of subfolders there. The summary,
-# pi/wifi/results-<date>.txt, is kept.
-pi/wifi/*/
-
 # Secrets and certificates never go into git. The Mac's global excludes
 # cover only .env and .claude/settings.local.json, and a clone elsewhere
 # doesn't have them.

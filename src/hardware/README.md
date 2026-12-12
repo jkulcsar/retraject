@@ -42,6 +42,12 @@ this document describes what was built and how a run goes.
 | `pigpiod` | the bench Pi, a systemd service | Owns the DMA engine and the GPIO registers. The bridge talks to it over its local socket. The DMA engine flips the pins on a hardware clock, which is why a Pi running Linux, which is not real-time, still places every step to the microsecond. |
 | CNC Shield V3 with DRV8825 drivers | the bench | Turns step and direction pulses into coil currents. Pin table: [`HARDWARE.md`](../../HARDWARE.md) §4.1. |
 
+The Pi 1 B+ has no WiFi of its own, so the bench Pi uses a USB WiFi
+adapter. Its tooling (a watchdog that resets the adapter when the link
+drops, and the network tests) is kept in the Living Picture's
+[`pi/wifi/`](https://github.com/jkulcsar/living-picture/tree/master/pi/wifi);
+the earlier versions stay in this repository's git log.
+
 ## 2. The files
 
 | File | What it is |
