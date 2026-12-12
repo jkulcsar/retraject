@@ -54,9 +54,7 @@ document; this list is the map:
 | [`src/stepper/README.md`](src/stepper/README.md) | The homage: the 1997 execution layer (TCA pulse quantization, the INT 08h countdown, the LPT1 pulses) modeled faithfully — including the real mid-division ripple of the original scheme — and given its first graphical representation, DOS console reproduction included |
 | [`src/hardware/README.md`](src/hardware/README.md) | The browser's end of the bench: where each piece runs (Mac, browser, Pi bridge, pigpiod, drivers), a run click by click, the encoder that turns a planned path into the Pi's step records (through the 1997 quantizer), flow control, e-stop, and why it needs `npm run dev` |
 | [`HARDWARE.md`](HARDWARE.md) | The plan for the final loop-closing: driving real stepper motors from the browser (a WebSocket to a 2014 Raspberry Pi whose DMA engine replays host-computed pulse schedules — the 1997 architecture with the 8253 reborn as a hardware-paced DMA engine; an RP2040 Pico as fallback), protocol, executor sketch, constraints, phases, and a $66 bill of materials |
-| [`LIVING_PICTURE.md`](LIVING_PICTURE.md) | A pointer: the rig's build plan (a pen plotter in a picture frame under glass that draws a new picture every few hours on a paper roll) moved to the Living Picture project's own repository, [living-picture](https://github.com/jkulcsar/living-picture), on 2026-12-10; the last version here is at commit `bf2ebfd` |
-| [`LIVING_PICTURE_SOFTWARE.md`](LIVING_PICTURE_SOFTWARE.md) | A pointer: the rig's software plan (one application: the engine shared by the browser and the Pi, the frame service, the app served by the frame) moved to the Living Picture project's own repository, [living-picture](https://github.com/jkulcsar/living-picture), on 2026-12-04; the draft here is at commit `b1ed0bf` |
-| [`MECHANICS.md`](MECHANICS.md) | The fallback for the plotter's mechanics, should the bought kit fall short: building the PlotteRXY CoreXY frame instead, with its sizing formulas, the parts list reduced to this build, and where each part can be bought for delivery to Switzerland |
+| [`pi/bridge/README.md`](pi/bridge/README.md) | The Pi's end of the bench: the bridge that turns step records into pigpio DMA waves, its protocol (version 1, [`PROTOCOL.md`](pi/bridge/PROTOCOL.md)), installing it on a Pi, and its tests |
 
 The revival is **complete and then some** — core arc, flourishes, and the
 extensions beyond the original roadmap: trajectory laws, via-point
@@ -66,8 +64,28 @@ virtual stepper, manipulability analysis, shareable path links, and URDF
 import (132 tests), all live across five explorer pages. The math modules
 (`src/trajectory`, `src/kinematics/jacobian.ts`, `src/planner/share.ts`)
 are deliberately dependency-light plain-array code, designed for
-lift-and-port to other languages. What remains is hardware:
-[`HARDWARE.md`](HARDWARE.md).
+lift-and-port to other languages. The hardware chapter is built too: the
+robot page drives three real stepper motors through a Raspberry Pi 1
+([`HARDWARE.md`](HARDWARE.md),
+[`src/hardware/README.md`](src/hardware/README.md)).
+
+## The Living Picture
+
+Phase 3 of [`HARDWARE.md`](HARDWARE.md#7-phases) imagined a small pen
+plotter drawing a taught path, so the trajectory mathematics would leave a
+trace on paper. In November 2026 that idea became a plan of its own: the
+**Living Picture**, a pen plotter in a picture frame that draws a new
+picture every few hours and keeps every drawing on a paper roll. In
+December, once the bench worked, it moved to
+[its own repository](https://github.com/jkulcsar/living-picture), which
+started from copies of this repository's trajectory, stepper and bench
+code. Nothing here depends on it: the robot page's bench still runs from
+this repository's [`pi/bridge/`](pi/bridge/README.md), and the two
+projects share only the bridge protocol's version 1
+([`PROTOCOL.md`](pi/bridge/PROTOCOL.md)). The Living Picture's planning,
+its generator prototype and its notes on building the plotter from parts
+stay in this repository's git log; their current versions are in the
+Living Picture's repository.
 
 ## The profile explorer
 
@@ -98,7 +116,10 @@ while a time cursor sweeps the six-joint profile charts below the scene
 tour whose middle segment is trapezoidal — you can see its velocity
 plateau between the quintic bells; **long run** or `?demo=long` loads
 fifteen moves, about 37 s, written for the motor bench). This screen is
-the 1997 thesis, complete: pose → plan → profiles → motion.
+the 1997 thesis, complete: pose → plan → profiles → motion. With the
+explorer running locally (`npm run dev`) and the Pi bridge on the network,
+the **4 · Bench — real motors** folder plays the same plan on three real
+stepper motors and checks the Pi's step counts against the plan.
 
 Two extensions go beyond 1997: **blend vias** re-plans the taught path
 with parabolic blends (`?demo=blend`) — watch the velocity chart stop

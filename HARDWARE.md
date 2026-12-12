@@ -235,9 +235,9 @@ rate (about 5,000 records/s).
 3. **The rig** (open-ended): three motors on an actual mechanism — the
    dream candidate is a small pen plotter drawing the TCP path of a
    taught program, so the trajectory mathematics leaves a physical trace
-   on paper. The 1997 thesis, with a souvenir. The rig now has a
-   concrete design and a phased build plan: a self-drawing picture frame
-   with a paper roll, in [`LIVING_PICTURE.md`](LIVING_PICTURE.md).
+   on paper. The 1997 thesis, with a souvenir. The idea grew into a
+   project of its own, a self-drawing picture frame with a paper roll:
+   see [The Living Picture](README.md#the-living-picture).
 
 ## 8. Bill of materials (3-axis bench)
 
@@ -281,7 +281,7 @@ changed:
 | Power | 12 V / 1.5 A DC plug-in supply | 1 | owned |
 | Jack adapter | 5.5/2.1 mm DC socket with screw terminals; match the supply's plug (420128) | 1 | 1.90 |
 | Multimeter | any digital multimeter with a 2 V (or auto) DC range and a 200 Ω range | 1 | owned |
-| Breadboard | half size, 400 points, transparent ZY-60 (420467). The bench does not need it; later it shares 3V3 and GND among the plotter's sensors (`LIVING_PICTURE.md` §6) | 1 | 6.90 |
+| Breadboard | half size, 400 points, transparent ZY-60 (420467). The bench does not need it; the Living Picture later uses it to share 3V3 and GND among its sensors | 1 | 6.90 |
 | Jumper wires | Dupont set, 20 cm, 20 each of M/M, M/F and F/F (420025). F/F joins the Pi's header to the shield | 1 | 8.90 |
 
 The order of 2026-11-14 came to CHF 106.50: this list plus two 13 mm
@@ -350,9 +350,11 @@ fitted. The product page does not answer these:
 1. In each socket, the RST and SLP positions are connected to each other
    (rule 5 in §8.2).
 2. The resistance between EN and the 5V pin. About 10 kΩ means the
-   shield pulls enable up by itself. An open circuit means the frame
-   still needs the 10 kΩ resistor of `LIVING_PICTURE.md` §6; the bench
-   does without, because its 12 V comes on only after the Pi has booted.
+   shield pulls enable up by itself. An open circuit means only the Pi's
+   weak internal pull-up (§4.1) holds enable high while the Pi boots, and
+   a 10 kΩ resistor from EN to 5V would hold the drivers off firmly; the
+   bench does without, because its 12 V comes on only after the Pi has
+   booted.
 3. The capacitor beside each socket: read its value and voltage off the
    can. The driver needs at least 47 µF, rated above the supply voltage.
 
