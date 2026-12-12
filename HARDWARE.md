@@ -293,8 +293,8 @@ CHF 80 free-shipping threshold. Below it, shipping costs CHF 6.90
 
 This shield and its three drivers are meant for the Living Picture's
 frame, so the bench gets a shield and three drivers of its own, on the
-second Pi 1; the three motors stay with the bench. Still to buy, at the
-prices of November 2026:
+second Pi 1; the three motors stay with the bench (the steps are in
+§8.3). Still to buy, at the prices of November 2026:
 
 | Item | Product (bastelgarage article no.) | Qty | CHF |
 |---|---|---|---|
@@ -443,3 +443,48 @@ shop's product page and photos for the CNC shield; the pigpio C interface
 and download pages (waves, padded waves, self-tests); the BCM2835 ARM
 Peripherals datasheet (power-on pull states, table 6-31); Raspberry Pi's
 Pico-series documentation and its RP2350 A4 stepping note.
+
+### 8.3 Moving the bench to the second Pi
+
+The first Pi, arm32v6-01, goes into the
+[Living Picture](README.md#the-living-picture)'s frame, with the shield
+and the three drivers of §8.1. The bench moves to its twin, arm32v6-02,
+and keeps the three motors. Until the new shield and drivers are here,
+nothing changes. The Living Picture's half of the move is in its
+[`PLAN.md`](https://github.com/jkulcsar/living-picture/blob/master/PLAN.md#when-the-pis-swap-roles),
+"When the Pis swap roles". It retires this repository's bridge on
+arm32v6-01, after step 6 below.
+
+1. [ ] **Order** the shield and the drivers (§8.1), and caps for the
+   microstep positions, as the shield comes without them: 1/16 takes one
+   cap per driver. First settle who keeps what exists only once: the
+   12 V / 1.5 A supply, the jack adapter and the jumper wires. Proposed:
+   the supply and its adapter stay with the bench.
+2. [ ] **The Pi.** Switch on arm32v6-02 and give it a fixed address on
+   the network. pigpio v79 is already built there, and its self-test
+   passed (2026-11-08), so go on with step 2 of
+   [`pi/bridge/README.md`](pi/bridge/README.md#install-on-a-pi), then the
+   first two of its "First checks on the Pi", which need no motors.
+3. [ ] **The new shield and drivers.** Repeat the three checks of §8.1
+   and find the EN corner: the answers of 2026-11-30 are the first
+   shield's. Read the sense resistors on the new drivers: I = 2 × Vref
+   holds for R100. With everything off, fit the caps and the drivers and
+   wire the shield to the Pi (§4.1, §8.1).
+4. [ ] **The supply, then the motors.** The Living Picture may still want
+   the motors for tests; its list says which. Then switch the 12 V off,
+   unplug the motors from the first shield, and move the supply to the
+   new one. Set every driver's Vref before its motor is connected (§8.2,
+   rule 2). Don't trust the setting a driver comes with: one of the first
+   three came at 1.66 V, which is 3.3 A. Then the 12 V off, the motors in.
+5. [ ] **The robot page.** Change the default address in
+   [`src/hardware/panel.ts`](src/hardware/panel.ts) to arm32v6-02's, and
+   wherever else arm32v6-01 or its address is named: §5 above,
+   [`src/hardware/README.md`](src/hardware/README.md) and the comment in
+   `bridge.live.test.ts`. The page also remembers its settings in the
+   browser, so type the new address into its folder once. Until then it
+   can still connect to arm32v6-01, which is about to drive the frame.
+6. [ ] **Run** a taught path on all three motors from the robot page:
+   MATCH for each, and every shaft back at its paper pointer.
+7. [ ] **This file.** Say in §8.1 that the results of 2026-11-30 are the
+   first shield's, now in the frame, and add the new shield's. Drop
+   "Still to buy", and say in §2 that one of the two Pis is the frame's.
